@@ -42,16 +42,21 @@
 
 #todos-grid {
   display: flex;
+  justify-content: center;
   gap: 2rem;
-
-  div {
-    height: 25rem;
-    border: 1px dashed black;
-    flex: 1 1 auto;
-  }
 }
 
+.todos-grid__column {
+  flex: 0 1 32rem;
 
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.card {
+  border: 1px solid black;
+}
 
 /*    Utilities    */
 

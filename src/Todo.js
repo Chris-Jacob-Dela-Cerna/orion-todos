@@ -52,4 +52,20 @@ export default class Todo {
     this.#priorityLevel = priorityLevel;
   }
 
+  buildTodo() {
+    const todo = document.createElement("div");
+    const checkMarkWrapper = document.createElement("div");
+    const name = document.createElement("p");
+    const priorityLevelWrapper = document.createElement("div");
+
+    todo.classList.add("todo");
+    checkMarkWrapper.classList.add("todo__checkmark-wrapper");
+    name.classList.add("todo__name");
+    priorityLevelWrapper.classList.add("todo__priority-level-wrapper");
+
+    name.textContent = this.#name;
+    todo.append(checkMarkWrapper, name, priorityLevelWrapper);
+    return todo;
+  }
+
 }

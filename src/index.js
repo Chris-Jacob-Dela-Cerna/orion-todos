@@ -49,12 +49,18 @@ function loadGrid() {
   }
 
   console.log(gridColumns)
+  gridColumns.forEach(column => {
+    const columnContainer = document.createElement("div");
+    columnContainer.classList.add("todos-grid__column");
+    columnContainer.append(...column.map(card => card.buildCard()));
+    todosGrid.appendChild(columnContainer);
+  })
 }
 
 
 
 const observer = new ResizeObserver(() => {
-  loadGrid()
+  loadGrid();
 })
 
 observer.observe(todosGrid);

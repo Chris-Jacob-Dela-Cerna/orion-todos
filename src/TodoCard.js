@@ -50,6 +50,25 @@ export default class TodoCard {
     this.todos.sort(sortingTable[this.sortBy]);
   }
 
+  buildCard() {
+    const card = document.createElement("div");
+    const nameWrapper = document.createElement("div");
+    const todosWrapper = document.createElement("div");
+
+    card.classList.add("card");
+    nameWrapper.classList.add("card__name-wrapper");
+    todosWrapper.classList.add("card__todos-wrapper");
+
+    const name = document.createElement("p");
+    name.classList.add("card__name");
+    name.textContent = this.#name;
+    nameWrapper.appendChild(name);
+
+    todosWrapper.append(...this.#todos.map(todo => todo.buildTodo()));
+    card.append(nameWrapper, todosWrapper);
+    return card;
+  }
+
 
   #parseTodos(todos) {
     return todos.map(todo => new Todo(todo));
