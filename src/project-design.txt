@@ -74,4 +74,11 @@ PAGE-LOAD FLOW
 - parse json string into object literal.
 - run through all todos inside each card, running them through the TodoItem class.
 - run through all cards, running them through the TodoCard class.
-- create DOM element per iteration and attach an event listener.
+- inside each class, there is a method that returns a full element that already has the event listeners.
+- order them in a grid pattern, it initially loads columns depending on how wide the container
+- for example, if there are 3 columns, the 4th element will be appended on the column with the shortest height.
+
+What triggers a page reload?
+- updating a card/todo.
+- sorting and refresh.
+- screen size changing comparing the original width to current width.

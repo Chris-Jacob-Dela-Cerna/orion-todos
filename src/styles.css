@@ -40,6 +40,17 @@
 
 /*    BEM Components   */
 
+#todos-grid {
+  display: flex;
+  gap: 2rem;
+
+  div {
+    height: 25rem;
+    border: 1px dashed black;
+    flex: 1 1 auto;
+  }
+}
+
 
 
 /*    Utilities    */
