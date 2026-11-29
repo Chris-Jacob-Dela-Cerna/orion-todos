@@ -20,7 +20,7 @@
 /*    Root Variables    */
 
 :root {
-  --clr-grey: rgb(135, 135, 135);
+  --clr-grey: rgb(128, 128, 128);
 }
 
 
@@ -53,13 +53,13 @@
 .border-b-solid { border-bottom: 1px solid }
 .border-grey { border-color: var(--clr-grey) }
 
-.text-6cqw-10 { font-size: min(5.5cqw, 2.3rem); }
-.text-9cqw-16 { font-size: min(8.5cqw, 4rem); }
+.text-4-3cqw-6 { font-size: clamp(1.0rem, 3cqw, 1.5rem); }
+.text-8-6cqw-12 { font-size: clamp(2rem, 6cqw, 3rem); }
 .tracking-p32 { letter-spacing: 0.08rem; }
 
 .h-20 { height: 5rem; }
 .h-100p { height: 100%; }
-.w-65p { width: 65%; }
+.w-75p { width: 75%; }
 
 .mt-4 { margin-top: 1rem }
 .mt-n3 { margin-top: -0.75rem; }
@@ -71,6 +71,6 @@
 /*    Temporary    */
 
 body {
-  background-color: rgb(240, 240, 255);
+  background-color: rgb(245, 245, 255);
   min-height: 100vh;
 }

@@ -14,4 +14,3 @@ import "./styles.css";
 //    ===============================
 
 const deck = new TodoDeck(exampleDeck);
-console.log(deck);
