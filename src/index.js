@@ -21,6 +21,7 @@ const todosGrid = document.getElementById("todos-grid");
 //                CONFIG
 //    ===============================
 
+const deck = new TodoDeck(exampleDeck);
 const gridColumnWidth = 24;
 const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
@@ -30,46 +31,24 @@ const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 //                 CORE
 //    ===============================
 
-const deck = new TodoDeck(exampleDeck);
-
-
 function loadGrid() {
   todosGrid.replaceChildren();
 
   const gridWidth = todosGrid.offsetWidth;
-  let columns = Math.trunc(gridWidth / (gridColumnWidth * rem)) || 1;
-
-  const arr = [];
-  for (let i = 0; i < columns; i++) {
-    arr.push([]);
-  }
+  const gridColumnCount = Math.trunc(gridWidth / (gridColumnWidth * rem)) || 1;
+  const gridColumns = Array.from({ length: gridColumnCount }, () => []);
 
   for (const card of deck.cards) {
-    let yesContinue = false;
-    for (const column of arr) {
-      if (column.length === 0) {
-        column.push(card);
-        yesContinue = true;
-        break;
-      }
-    }
-    if (yesContinue) continue;
+    const gridColumnWeights = gridColumns.map(column =>
+      column.length + column.reduce((total, columnCard) => total + columnCard.todos.length, 0)
+    );
 
-    const tempArr = [];
-    for (const column of arr) {
-      let columnTodos = 0;
-      for (const card of column) {
-        columnTodos += card.todos.length
-      }
-      tempArr.push(columnTodos);
-    }
-
-    const smallestColumnIdx = tempArr.indexOf(Math.min(...tempArr));
-    arr[smallestColumnIdx].push(card);
-
+    const smallestColumn = Math.min(...gridColumnWeights);
+    const smallestColumnIdx = gridColumnWeights.indexOf(smallestColumn);
+    gridColumns[smallestColumnIdx].push(card);
   }
-  console.log(arr)
 
+  console.log(gridColumns)
 }
 
 
