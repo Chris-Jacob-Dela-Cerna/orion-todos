@@ -13,7 +13,7 @@ import "./styles.css";
 //             DOM Elements
 //    ===============================
 
-const todosGrid = document.getElementById("todos-grid");
+const grid = document.getElementById("todos-grid");
 
 
 
@@ -34,9 +34,9 @@ let framePending = false;
 //    ===============================
 
 function loadGrid() {
-  todosGrid.replaceChildren();
+  grid.replaceChildren();
 
-  const gridWidth = todosGrid.offsetWidth;
+  const gridWidth = grid.offsetWidth;
   const gridColumnCount = Math.trunc(gridWidth / (gridColumnWidth * rem)) || 1;
   const gridColumns = Array.from({ length: gridColumnCount }, () => []);
 
@@ -50,11 +50,13 @@ function loadGrid() {
     gridColumns[smallestColumnIdx].push(card);
   }
 
+
   gridColumns.forEach(column => {
     const columnContainer = document.createElement("div");
     columnContainer.classList.add("todos-grid__column");
+
     columnContainer.append(...column.map(card => card.buildCard()));
-    todosGrid.appendChild(columnContainer);
+    grid.appendChild(columnContainer);
   })
 }
 
@@ -70,4 +72,4 @@ const observer = new ResizeObserver(() => {
   })
 });
 
-observer.observe(todosGrid);
+observer.observe(grid);
