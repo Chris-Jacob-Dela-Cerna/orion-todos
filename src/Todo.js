@@ -1,9 +1,10 @@
 
-import checkedIcon from "./img/checkmark-checked.jpeg";
-import uncheckedIcon from "./img/checkmark-checked.jpeg";
-import lowPriorityIcon from "./img/level-bar-low.jpeg";
-import mediumPriorityIcon from "./img/level-bar-medium.jpeg";
-import highPriorityIcon from "./img/level-bar-high.jpeg";
+import checkedIcon from "./img/checkbox-checked.png";
+import uncheckedIcon from "./img/checkbox-unchecked.png";
+import lowPriorityIcon from "./img/level-bar-low.png";
+import mediumPriorityIcon from "./img/level-bar-medium.png";
+import highPriorityIcon from "./img/level-bar-high.png";
+
 
 export default class Todo {
 
