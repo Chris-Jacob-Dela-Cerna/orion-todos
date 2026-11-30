@@ -25,6 +25,8 @@ const deck = new TodoDeck(exampleDeck);
 const gridColumnWidth = 24;
 const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
+let framePending = false;
+
 
 
 //    ===============================
@@ -48,7 +50,6 @@ function loadGrid() {
     gridColumns[smallestColumnIdx].push(card);
   }
 
-  console.log(gridColumns)
   gridColumns.forEach(column => {
     const columnContainer = document.createElement("div");
     columnContainer.classList.add("todos-grid__column");
@@ -60,7 +61,13 @@ function loadGrid() {
 
 
 const observer = new ResizeObserver(() => {
-  loadGrid();
-})
+  if (framePending) return;
+  framePending = true;
+
+  requestAnimationFrame(() => {
+    framePending = false;
+    loadGrid();
+  })
+});
 
 observer.observe(todosGrid);
