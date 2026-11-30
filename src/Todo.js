@@ -59,31 +59,23 @@ export default class Todo {
     this.#priorityLevel = priorityLevel;
   }
 
+
   buildTodo() {
-    const todo = document.createElement("div");
-    const checkMarkWrapper = document.createElement("div");
-    const checkMark = document.createElement("img");
-    const details = document.createElement("div");
-    const name = document.createElement("p");
-    const priorityLevelWrapper = document.createElement("div");
-    const priorityLevel = document.createElement("img");
-
-    todo.classList.add("todo");
-    checkMarkWrapper.classList.add("todo__checkmark-wrapper");
-    checkMark.classList.add("todo__checkmark");
-    details.classList.add("todo__details");
-    name.classList.add("todo__name");
-    priorityLevelWrapper.classList.add("todo__priority-level-wrapper");
-    priorityLevel.classList.add("todo__priority-level");
-
+    const todo = this.#constructElement("div", "todo");
+    const checkBoxWrapper = this.#constructElement("div", "todo__checkbox-wrapper");
+    const checkBox = this.#constructElement("img", "todo__checkbox");
+    const details = this.#constructElement("div", "todo__details");
+    const name = this.#constructElement("p", "todo__name");
+    const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
+    const priorityLevel = this.#constructElement("img", "todo__priority-level");
 
     if (this.isChecked) {
-      checkMark.setAttribute("src", checkedIcon);
-      checkMark.setAttribute("alt", "Checked Box");
+      checkBox.setAttribute("src", checkedIcon);
+      checkBox.setAttribute("alt", "Checked Box");
     }
     else {
-      checkMark.setAttribute("src", uncheckedIcon);
-      checkMark.setAttribute("alt", "Unchecked Box");
+      checkBox.setAttribute("src", uncheckedIcon);
+      checkBox.setAttribute("alt", "Unchecked Box");
     }
 
     name.textContent = this.#name;
@@ -104,11 +96,17 @@ export default class Todo {
     }
 
 
-    checkMarkWrapper.appendChild(checkMark);
+    checkBoxWrapper.appendChild(checkBox);
     details.appendChild(name);
     priorityLevelWrapper.appendChild(priorityLevel);
-    todo.append(checkMarkWrapper, details, priorityLevelWrapper);
+    todo.append(checkBoxWrapper, details, priorityLevelWrapper);
     return todo;
   }
 
+
+  #constructElement(tagName, className) {
+    const tag = document.createElement(tagName);
+    tag.classList.add(className);
+    return tag;
+  }
 }

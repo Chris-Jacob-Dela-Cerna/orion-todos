@@ -56,6 +56,8 @@
   gap: 2rem;
 }
 
+
+
 .card {
   background-color: var(--clr-white);
   border-radius: 1.2rem;
@@ -83,6 +85,8 @@
   gap: 0.2rem;
 }
 
+
+
 .todo {
   border: 1px solid var(--clr-white);
   border-radius: 0.6rem;
@@ -94,18 +98,20 @@
   &:hover { border: 1px solid rgb(220, 220, 220); }
 }
 
-.todo__checkmark-wrapper,
+.todo__checkbox-wrapper,
 .todo__priority-level-wrapper {
   display: flex;
+  flex: 0 0 2.2rem;
   align-items: center;
   justify-content: center;
 }
 
-.todo__checkmark-wrapper {
-  flex: 0 0 2.2rem;
+.todo__checkbox,
+.todo__priority-level {
+  &:hover { cursor: pointer; }
 }
 
-.todo__checkmark {
+.todo__checkbox {
   height: 55%;
   width: 55%;
 }
@@ -117,16 +123,12 @@
 }
 
 .todo__name {
-  color: rgb(100, 100, 100);
-}
-
-.todo__priority-level-wrapper {
-  flex: 0 0 1.8rem;
+  color: rgb(110, 110, 110);
 }
 
 .todo__priority-level {
-  height: 95%;
-  width: 95%;
+  height: 70%;
+  width: 70%;
 }
 
 
@@ -151,7 +153,7 @@
 .w-75p { width: 75%; }
 
 .mt-4 { margin-top: 1rem }
-.mt-n3 { margin-top: -0.75rem; }
+.mt-n1cqw { margin-top: -0.8cqw; }
 .p-3 { padding: 0.75rem; }
 .pb-10 { padding-bottom: 2.4rem; }
 

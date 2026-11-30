@@ -51,24 +51,25 @@ export default class TodoCard {
   }
 
   buildCard() {
-    const card = document.createElement("div");
-    const nameWrapper = document.createElement("div");
-    const todosWrapper = document.createElement("div");
-
-    card.classList.add("card");
-    nameWrapper.classList.add("card__name-wrapper");
-    todosWrapper.classList.add("card__todos-wrapper");
-
-    const name = document.createElement("p");
-    name.classList.add("card__name");
+    const card = this.#constructElement("div", "card");
+    const nameWrapper = this.#constructElement("div", "card__name-wrapper");
+    const name = this.#constructElement("p", "card__name");
+    const todosWrapper = this.#constructElement("div", "card__todos-wrapper");
+  
     name.textContent = this.#name;
-    nameWrapper.appendChild(name);
 
+    nameWrapper.appendChild(name);
     todosWrapper.append(...this.#todos.map(todo => todo.buildTodo()));
     card.append(nameWrapper, todosWrapper);
     return card;
   }
 
+
+  #constructElement(tagName, className) {
+    const tag = document.createElement(tagName);
+    tag.classList.add(className);
+    return tag;
+  }
 
   #parseTodos(todos) {
     return todos.map(todo => new Todo(todo));
