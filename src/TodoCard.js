@@ -47,7 +47,7 @@ export default class TodoCard {
   }
 
 
-  buildCard() {
+  constructCard() {
     const card = this.#constructElement("div", "card");
     const nameWrapper = this.#constructElement("div", "card__name-wrapper");
     const name = this.#constructElement("p", "card__name");
@@ -56,7 +56,7 @@ export default class TodoCard {
     name.textContent = this.#name;
 
     nameWrapper.appendChild(name);
-    todosWrapper.append(...this.#todos.map(todo => todo.buildTodo()));
+    todosWrapper.append(...this.#todos.map(todo => todo.constructTodo()));
     card.append(nameWrapper, todosWrapper);
     return card;
   }

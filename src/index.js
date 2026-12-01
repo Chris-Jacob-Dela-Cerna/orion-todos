@@ -3,7 +3,7 @@
 //    ===============================
 
 import TodoDeck from "./TodoDeck.js";
-import exampleDeck from "./json-example.json" with { type: ".json" }
+import exampleDeck from "./json-example.json" with { type: ".json" };
 
 import "./styles.css";
 
@@ -47,7 +47,7 @@ function loadGrid() {
 
 function buildColumn(column) {
   const gridColumn = constructElement("div", "todos-grid__column");
-  const cards = column.map(card => card.buildCard());
+  const cards = column.map(card => card.constructCard());
   gridColumn.append(...cards);
   return gridColumn;
 }

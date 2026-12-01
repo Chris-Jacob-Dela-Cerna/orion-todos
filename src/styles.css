@@ -50,6 +50,12 @@
 /*            BEM Components  
 /*    ===============================    */
 
+body {
+  background-color: rgb(245, 250, 255);
+}
+
+
+
 .todos-grid {
   margin-top: 2rem;
 
@@ -147,35 +153,24 @@
 /*               UTILITIES  
 /*    ===============================    */
 
-.ct-inline { container-type: inline-size; }
-.d-block { display: block; }
-.d-flex { display: flex; }
+.ct-inline        { container-type: inline-size; }
+.d-block          { display: block; }
+.d-flex           { display: flex; }
 
-.justify-center { justify-content: center; }
+.justify-center   { justify-content: center; }
 
-.border-b-solid { border-bottom: 1px solid }
-.border-grey { border-color: var(--clr-grey) }
+.border-b-solid   { border-bottom: 1px solid }
+.border-grey      { border-color: var(--clr-grey) }
 
-.text-4-3cqw-6 { font-size: clamp(1rem, 3cqw, 1.5rem); }
-.text-8-6cqw-12 { font-size: clamp(2rem, 6cqw, 3rem); }
-.tracking-p32 { letter-spacing: 0.08rem; }
+.text-4-3cqw-6    { font-size: clamp(1rem, 3cqw, 1.5rem); }
+.text-8-6cqw-12   { font-size: clamp(2rem, 6cqw, 3rem); }
+.tracking-p32     { letter-spacing: 0.08rem; }
 
-.h-20 { height: 5rem; }
-.h-100p { height: 100%; }
-.w-75p { width: 75%; }
+.h-20             { height: 5rem; }
+.h-100p           { height: 100%; }
+.w-75p            { width: 75%; }
 
-.mt-n1cqw { margin-top: -0.8cqw; }
-.mt-4 { margin-top: 1rem }
-.p-3 { padding: 0.75rem; }
-.pb-10 { padding-bottom: 2.4rem; }
-
-
-
-/*    ===============================
-/*                 TEMP  
-/*    ===============================    */
-
-body {
-  background-color: rgb(245, 250, 255);
-  min-height: 100vh;
-}
+.mt-n1cqw         { margin-top: -0.8cqw; }
+.mt-4             { margin-top: 1rem }
+.p-3              { padding: 0.75rem; }
+.pb-10            { padding-bottom: 2.4rem; }
