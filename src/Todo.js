@@ -1,6 +1,6 @@
 
-import checkedIcon from "./img/checkbox-checked.png";
-import uncheckedIcon from "./img/checkbox-unchecked.png";
+import checkedBoxIcon from "./img/checkbox-checked.png";
+import uncheckedBoxIcon from "./img/checkbox-unchecked.png";
 import lowPriorityIcon from "./img/priority-bar-low.png";
 import mediumPriorityIcon from "./img/priority-bar-medium.png";
 import highPriorityIcon from "./img/priority-bar-high.png";
@@ -69,12 +69,13 @@ export default class Todo {
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
 
+
     if (this.isChecked) {
-      checkBox.setAttribute("src", checkedIcon);
+      checkBox.setAttribute("src", checkedBoxIcon);
       checkBox.setAttribute("alt", "Checked Box");
     }
     else {
-      checkBox.setAttribute("src", uncheckedIcon);
+      checkBox.setAttribute("src", uncheckedBoxIcon);
       checkBox.setAttribute("alt", "Unchecked Box");
     }
 
@@ -109,4 +110,5 @@ export default class Todo {
     tag.classList.add(className);
     return tag;
   }
+
 }

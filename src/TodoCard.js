@@ -46,9 +46,6 @@ export default class TodoCard {
     this.sort();
   }
 
-  sort() {
-    this.todos.sort(sortingTable[this.sortBy]);
-  }
 
   buildCard() {
     const card = this.#constructElement("div", "card");
@@ -62,6 +59,10 @@ export default class TodoCard {
     todosWrapper.append(...this.#todos.map(todo => todo.buildTodo()));
     card.append(nameWrapper, todosWrapper);
     return card;
+  }
+
+  sort() {
+    this.todos.sort(sortingTable[this.sortBy]);
   }
 
 

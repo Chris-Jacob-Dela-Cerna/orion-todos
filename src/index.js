@@ -36,36 +36,42 @@ let framePending = false;
 function loadGrid() {
   grid.replaceChildren();
 
-  const gridWidth = grid.offsetWidth;
-  const gridColumnCount = Math.trunc(gridWidth / (gridColumnWidth * rem)) || 1;
-  const gridColumns = Array.from({ length: gridColumnCount }, () => []);
+  const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
+  const columns = Array.from({ length: columnCount }, () => []);
 
-  for (const card of deck.cards) {
-    const gridColumnWeights = gridColumns.map(column =>
-      column.length + column.reduce((total, columnCard) => total + columnCard.todos.length, 0)
-    );
-
-    const smallestColumn = Math.min(...gridColumnWeights);
-    const smallestColumnIdx = gridColumnWeights.indexOf(smallestColumn);
-    gridColumns[smallestColumnIdx].push(card);
-  }
+  deck.cards.forEach(card => columns[getMinColumn(columns)].push(card));
+  columns.forEach(column => grid.appendChild(buildColumn(column)));
+}
 
 
-  gridColumns.forEach(column => {
-    const columnContainer = document.createElement("div");
-    columnContainer.classList.add("todos-grid__column");
 
-    columnContainer.append(...column.map(card => card.buildCard()));
-    grid.appendChild(columnContainer);
-  })
+function buildColumn(column) {
+  const gridColumn = constructElement("div", "todos-grid__column");
+  const cards = column.map(card => card.buildCard());
+  gridColumn.append(...cards);
+  return gridColumn;
+}
+
+function constructElement(tagName, className) {
+  const tag = document.createElement(tagName);
+  tag.classList.add(className);
+  return tag;
+}
+
+function getMinColumn(columns) {
+  const columnSizes = columns.map(column =>
+    column.length + column.reduce((total, columnCard) => total + columnCard.todos.length, 0)
+  );
+  const minColumn = Math.min(...columnSizes);
+  return columnSizes.indexOf(minColumn);
 }
 
 
 
 const observer = new ResizeObserver(() => {
   if (framePending) return;
-  framePending = true;
 
+  framePending = true;
   requestAnimationFrame(() => {
     framePending = false;
     loadGrid();
