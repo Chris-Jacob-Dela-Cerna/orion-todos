@@ -4,7 +4,7 @@
     {
       "name": "Home Renovation",
       "lastModified": "INSERT modified date",
-      "sortBy": "nameAscending",
+      "sortBy": "priorityLevelAscending",
       "todos": [
         {
           "name": "Get quotes from plumbers",
@@ -130,7 +130,7 @@
     {
       "name": "Birthday Party Planning",
       "lastModified": "INSERT modified date",
-      "sortBy": "nameDescending",
+      "sortBy": "priorityLevelDescending",
       "todos": [
         {
           "name": "Book the venue",
@@ -256,7 +256,7 @@
     {
       "name": "Book Club Selection",
       "lastModified": "INSERT modified date",
-      "sortBy": "nameAscending",
+      "sortBy": "priorityLevelAscending",
       "todos": [
         {
           "name": "Read the final chapter of the current book",
@@ -340,7 +340,7 @@
     {
       "name": "Car Maintenance",
       "lastModified": "INSERT modified date",
-      "sortBy": "nameDescending",
+      "sortBy": "priorityLevelAscending",
       "todos": [
         {
           "name": "Schedule oil change appointment",
@@ -371,7 +371,7 @@
       "sortBy": "priorityLevelAscending",
       "todos": [
         {
-          "name": "Record video intro for YouTube and import to TikTok / Instagram / Facebook",
+          "name": "Record video intro for YouTube and import to TikTok, Instagram, Facebook",
           "dueDate": "INSERT due date",
           "isChecked": false,
           "lastModified": "INSERT modified date",

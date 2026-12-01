@@ -21,7 +21,7 @@ function sortByPriority(ascending = true) {
   const sign = ascending ? 1 : -1;
   return (a, b) => {
     if (a.isChecked !== b.isChecked) {
-      return a.isChecked > b.isChecked ? -sign : sign;
+      return a.isChecked > b.isChecked ? 1 : -1;
     }
     if (!isEqual(a.priorityLevel, b.priorityLevel)) {
       return (a.priorityLevel - b.priorityLevel) * sign;
