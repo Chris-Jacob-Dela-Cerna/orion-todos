@@ -20,6 +20,9 @@ function sortByDate(key, ascending = true) {
 function sortByPriority(ascending = true) {
   const sign = ascending ? 1 : -1;
   return (a, b) => {
+    if (a.isChecked !== b.isChecked) {
+      return a.isChecked > b.isChecked ? -sign : sign;
+    }
     if (!isEqual(a.priorityLevel, b.priorityLevel)) {
       return (a.priorityLevel - b.priorityLevel) * sign;
     }

@@ -4,12 +4,12 @@
     {
       "name": "Home Renovation",
       "lastModified": "INSERT modified date",
-      "sortBy": "nameDescending",
+      "sortBy": "nameAscending",
       "todos": [
         {
           "name": "Get quotes from plumbers",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
@@ -23,14 +23,14 @@
         {
           "name": "Order new curtains",
           "dueDate": "INSERT due date",
-          "isChecked": true,
+          "isChecked": false,
           "lastModified": "INSERT modified date",
           "priorityLevel": 3
         },
         {
           "name": "Fix the leaky faucet in the kitchen",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
@@ -86,14 +86,14 @@
         {
           "name": "Update authentication flow",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
         {
           "name": "Refactor database schema",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
@@ -130,7 +130,7 @@
     {
       "name": "Birthday Party Planning",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "nameDescending",
       "todos": [
         {
           "name": "Book the venue",
@@ -149,14 +149,14 @@
         {
           "name": "Send digital invitations",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
         {
           "name": "Order the custom cake",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
@@ -198,7 +198,7 @@
         {
           "name": "Buy new running shoes",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 3
         }
@@ -207,19 +207,19 @@
     {
       "name": "Tax Preparation",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "priorityLevelDescending",
       "todos": [
         {
           "name": "Collect W-2 and 1099 forms",
           "dueDate": "INSERT due date",
-          "isChecked": true,
+          "isChecked": false,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
         {
           "name": "Review deductible expenses",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
@@ -256,19 +256,19 @@
     {
       "name": "Book Club Selection",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "nameAscending",
       "todos": [
         {
           "name": "Read the final chapter of the current book",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
         {
           "name": "Vote on next month's title",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 3
         }
@@ -277,7 +277,7 @@
     {
       "name": "Travel Itinerary",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "priorityLevelDescending",
       "todos": [
         {
           "name": "Book flights to Tokyo",
@@ -289,7 +289,7 @@
         {
           "name": "Reserve hotel near Shibuya",
           "dueDate": "INSERT due date",
-          "isChecked": true,
+          "isChecked": false,
           "lastModified": "INSERT modified date",
           "priorityLevel": 1
         },
@@ -331,7 +331,7 @@
         {
           "name": "Set up international data plan",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         }
@@ -340,7 +340,7 @@
     {
       "name": "Car Maintenance",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "nameDescending",
       "todos": [
         {
           "name": "Schedule oil change appointment",
@@ -352,7 +352,7 @@
         {
           "name": "Check tire pressure and tread depth",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
@@ -371,7 +371,7 @@
       "sortBy": "priorityLevelAscending",
       "todos": [
         {
-          "name": "Record video intro for YouTube",
+          "name": "Record video intro for YouTube and import to TikTok / Instagram / Facebook",
           "dueDate": "INSERT due date",
           "isChecked": false,
           "lastModified": "INSERT modified date",
@@ -387,7 +387,7 @@
         {
           "name": "Write blog post outline",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 2
         },
@@ -401,7 +401,7 @@
         {
           "name": "Schedule posts for next week",
           "dueDate": "INSERT due date",
-          "isChecked": false,
+          "isChecked": true,
           "lastModified": "INSERT modified date",
           "priorityLevel": 3
         }
