@@ -62,8 +62,7 @@ export default class Todo {
 
   constructTodo() {
     const todo = this.#constructElement("div", "todo");
-    const { checkBoxWrapper, details, priorityLevelWrapper } = this.#constructTodoComponents();
-    todo.append(checkBoxWrapper, details, priorityLevelWrapper);
+    this.#buildTodo(todo);
 
     todo.addEventListener("click", event => {
       if (![...event.target.classList].includes("todo__checkbox")) return;
@@ -80,6 +79,12 @@ export default class Todo {
     todo.replaceChildren();
     const { checkBoxWrapper, details, priorityLevelWrapper } = this.#constructTodoComponents();
     todo.append(checkBoxWrapper, details, priorityLevelWrapper);
+  }
+
+  #constructElement(tagName, className) {
+    const tag = document.createElement(tagName);
+    tag.classList.add(className);
+    return tag;
   }
 
   #constructTodoComponents() {
@@ -122,12 +127,6 @@ export default class Todo {
     details.appendChild(name);
     priorityLevelWrapper.appendChild(priorityLevel);
     return { checkBoxWrapper, details, priorityLevelWrapper };
-  }
-
-  #constructElement(tagName, className) {
-    const tag = document.createElement(tagName);
-    tag.classList.add(className);
-    return tag;
   }
 
 }

@@ -4,7 +4,7 @@
     {
       "name": "Home Renovation",
       "lastModified": "INSERT modified date",
-      "sortBy": "priorityLevelAscending",
+      "sortBy": "nameLevelAscending",
       "todos": [
         {
           "name": "Get quotes from plumbers",

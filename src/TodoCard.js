@@ -49,6 +49,28 @@ export default class TodoCard {
 
   constructCard() {
     const card = this.#constructElement("div", "card");
+    this.#buildCard(card);
+
+    card.addEventListener("click", () => {
+      this.sort();
+      this.#buildCard(card);
+    });
+
+    return card;
+  }
+
+  sort() {
+    this.todos.sort(sortingTable[this.sortBy]);
+  }
+
+
+  #buildCard(card) {
+    card.replaceChildren();
+    const {nameWrapper, todosWrapper} = this.#constructCardComponents();
+    card.append(nameWrapper, todosWrapper);
+  }
+
+  #constructCardComponents() {
     const nameWrapper = this.#constructElement("div", "card__name-wrapper");
     const name = this.#constructElement("p", "card__name");
     const todosWrapper = this.#constructElement("div", "card__todos-wrapper");
@@ -57,14 +79,8 @@ export default class TodoCard {
 
     nameWrapper.appendChild(name);
     todosWrapper.append(...this.#todos.map(todo => todo.constructTodo()));
-    card.append(nameWrapper, todosWrapper);
-    return card;
+    return {nameWrapper, todosWrapper};
   }
-
-  sort() {
-    this.todos.sort(sortingTable[this.sortBy]);
-  }
-
 
   #constructElement(tagName, className) {
     const tag = document.createElement(tagName);
