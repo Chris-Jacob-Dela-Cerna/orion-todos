@@ -87,17 +87,13 @@ export default class Todo {
     todo.addEventListener("keypress", event => {
       const elClass = [...event.target.classList];
       console.log(true)
-      if (event.key !== "Enter") {
-        console.log(false)
-        return
-      };
-      if (elClass.includes("todo__name")) {
+      if (event.key !== "Enter") return;
+      if (elClass.includes("todo__input-name") ) {
         this.#name = event.target.value;
         this.#isEditingName = false;
         this.#buildTodo(todo);
       }
     });
-
 
     return todo;
   }
@@ -109,9 +105,14 @@ export default class Todo {
     todo.append(checkBoxWrapper, details, priorityLevelWrapper);
   }
 
-  #constructElement(tagName, className) {
+  #constructElement(tagName, classNames) {
     const tag = document.createElement(tagName);
-    tag.classList.add(className);
+    if (typeof classNames === 'string') {
+      tag.classList.add(classNames);
+    }
+    else if (Array.isArray(classNames)) {
+      classNames.forEach(className => tag.classList.add(className));
+    }
     return tag;
   }
 
@@ -122,6 +123,7 @@ export default class Todo {
     let name;
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
+
 
     if (this.isChecked) {
       checkBox.setAttribute("src", checkedBoxIcon);
@@ -137,7 +139,7 @@ export default class Todo {
       name.textContent = this.#name;
     }
     else {
-      name = this.#constructElement("input", "todo__name");
+      name = this.#constructElement("input", "todo__input-name");
       name.setAttribute("placeholder", this.#name);
     }
 
