@@ -51,10 +51,29 @@ export default class TodoCard {
     const card = this.#constructElement("div", "card");
     this.#buildCard(card);
 
-    // card.addEventListener("click", () => {
-    //   this.sort();
-    //   this.#buildCard(card);
-    // });
+    card.addEventListener("click", event => {
+      const elClass = [...event.target.classList];
+      if (elClass.includes("todo__checkbox")
+        || elClass.includes("todo__priority-level")) {
+          this.sort();
+          this.#buildCard(card);
+      };
+    });
+
+    card.addEventListener("dblclick", event => {
+      const elClass = [...event.target.classList];
+      if (!elClass.includes("todo__name")) return;
+      this.sort();
+      this.#buildCard(card);
+    });
+
+    card.addEventListener("keypress", event => {
+      const elClass = [...event.target.classList];
+      if (event.key !== "Enter") return;
+      if (!elClass.includes("todo__name-input")) return;
+      this.sort();
+      this.#buildCard(card);
+    });
 
     return card;
   }

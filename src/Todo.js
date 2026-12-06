@@ -74,6 +74,10 @@ export default class Todo {
         this.#isChecked = !this.#isChecked;
         this.#buildTodo(todo);
       }
+      if (elClass.includes("todo__priority-level")) {
+        this.priorityLevel < 3 ? ++this.#priorityLevel : this.#priorityLevel = 1;
+        this.#buildTodo(todo);
+      }
     });
 
     todo.addEventListener("dblclick", event => {
@@ -86,9 +90,8 @@ export default class Todo {
 
     todo.addEventListener("keypress", event => {
       const elClass = [...event.target.classList];
-      console.log(true)
       if (event.key !== "Enter") return;
-      if (elClass.includes("todo__input-name") ) {
+      if (elClass.includes("todo__name-input")) {
         this.#name = event.target.value;
         this.#isEditingName = false;
         this.#buildTodo(todo);
@@ -139,7 +142,7 @@ export default class Todo {
       name.textContent = this.#name;
     }
     else {
-      name = this.#constructElement("input", "todo__input-name");
+      name = this.#constructElement("input", "todo__name-input");
       name.setAttribute("placeholder", this.#name);
     }
 
