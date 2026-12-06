@@ -14,6 +14,8 @@ export default class Todo {
   #lastModified;
   #priorityLevel;
 
+  #isEditingName;
+
 
   constructor({name, dueDate, isChecked, lastModified, priorityLevel}) {
     this.name = name;
@@ -21,6 +23,8 @@ export default class Todo {
     this.isChecked = isChecked;
     this.lastModified = lastModified;
     this.priorityLevel = priorityLevel;
+
+    this.isEditingName = false;
   }
 
 
@@ -65,11 +69,35 @@ export default class Todo {
     this.#buildTodo(todo);
 
     todo.addEventListener("click", event => {
-      if (![...event.target.classList].includes("todo__checkbox")) return;
-
-      this.#isChecked = !this.#isChecked;
-      this.#buildTodo(todo);
+      const elClass = [...event.target.classList];
+      if (elClass.includes("todo__checkbox")) {
+        this.#isChecked = !this.#isChecked;
+        this.#buildTodo(todo);
+      }
     });
+
+    todo.addEventListener("dblclick", event => {
+      const elClass = [...event.target.classList];
+      if (elClass.includes("todo__name")) {
+        this.#isEditingName = true;
+        this.#buildTodo(todo);
+      }
+    });
+
+    todo.addEventListener("keypress", event => {
+      const elClass = [...event.target.classList];
+      console.log(true)
+      if (event.key !== "Enter") {
+        console.log(false)
+        return
+      };
+      if (elClass.includes("todo__name")) {
+        this.#name = event.target.value;
+        this.#isEditingName = false;
+        this.#buildTodo(todo);
+      }
+    });
+
 
     return todo;
   }
@@ -91,10 +119,9 @@ export default class Todo {
     const checkBoxWrapper = this.#constructElement("div", "todo__checkbox-wrapper");
     const checkBox = this.#constructElement("img", "todo__checkbox");
     const details = this.#constructElement("div", "todo__details");
-    const name = this.#constructElement("p", "todo__name");
+    let name;
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
-
 
     if (this.isChecked) {
       checkBox.setAttribute("src", checkedBoxIcon);
@@ -105,7 +132,14 @@ export default class Todo {
       checkBox.setAttribute("alt", "Unchecked Box");
     }
 
-    name.textContent = this.#name;
+    if (!this.#isEditingName) {
+      name = this.#constructElement("p", "todo__name");
+      name.textContent = this.#name;
+    }
+    else {
+      name = this.#constructElement("input", "todo__name");
+      name.setAttribute("placeholder", this.#name);
+    }
 
     switch (this.#priorityLevel) {
       case 1:

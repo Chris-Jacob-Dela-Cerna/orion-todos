@@ -51,10 +51,10 @@ export default class TodoCard {
     const card = this.#constructElement("div", "card");
     this.#buildCard(card);
 
-    card.addEventListener("click", () => {
-      this.sort();
-      this.#buildCard(card);
-    });
+    // card.addEventListener("click", () => {
+    //   this.sort();
+    //   this.#buildCard(card);
+    // });
 
     return card;
   }
@@ -74,7 +74,7 @@ export default class TodoCard {
     const nameWrapper = this.#constructElement("div", "card__name-wrapper");
     const name = this.#constructElement("p", "card__name");
     const todosWrapper = this.#constructElement("div", "card__todos-wrapper");
-  
+
     name.textContent = this.#name;
 
     nameWrapper.appendChild(name);

@@ -31,7 +31,7 @@
 
 
 /*    ===============================
-/*                RESETS  
+/*                RESETS
 /*    ===============================    */
 
 * {
@@ -47,7 +47,7 @@
 
 
 /*    ===============================
-/*            BEM Components  
+/*            BEM Components
 /*    ===============================    */
 
 body {
@@ -105,6 +105,7 @@ body {
 .todo {
   border: 1px solid var(--clr-white);
   border-radius: 0.6rem;
+  user-select: none;
 
   min-height: 2.2rem;
 
@@ -150,7 +151,7 @@ body {
 
 
 /*    ===============================
-/*               UTILITIES  
+/*               UTILITIES
 /*    ===============================    */
 
 .ct-inline        { container-type: inline-size; }
