@@ -143,7 +143,8 @@ export default class Todo {
     }
     else {
       name = this.#constructElement("input", "todo__name-input");
-      name.setAttribute("placeholder", this.#name);
+      name.setAttribute("placeholder", "Enter todo name...");
+      name.setAttribute("value", this.#name);
     }
 
     switch (this.#priorityLevel) {
