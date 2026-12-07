@@ -8,12 +8,16 @@ export default class TodoCard {
   #sortBy;
   #todos;
 
+  #isEditingName;
+
 
   constructor({name, lastModified, sortBy, todos}) {
     this.name = name;
     this.lastModified = lastModified;
     this.sortBy = sortBy;
     this.todos = this.#parseTodos(todos);
+
+    this.isEditingName = false;
   }
 
 
@@ -54,7 +58,7 @@ export default class TodoCard {
     card.addEventListener("click", event => {
       const elClass = [...event.target.classList];
       if (elClass.includes("todo__checkbox")
-        || elClass.includes("todo__priority-level")) {
+        ||elClass.includes("todo__priority-level")) {
           this.sort();
           this.#buildCard(card);
       };
@@ -62,17 +66,30 @@ export default class TodoCard {
 
     card.addEventListener("dblclick", event => {
       const elClass = [...event.target.classList];
-      if (!elClass.includes("todo__name")) return;
-      this.sort();
-      this.#buildCard(card);
+      if (elClass.includes("card__name")) {
+        this.#isEditingName = true;
+        this.sort();
+        this.#buildCard(card);
+      }
+      if (elClass.includes("todo__name")) {
+        this.sort();
+        this.#buildCard(card);
+      }
     });
 
     card.addEventListener("keypress", event => {
       const elClass = [...event.target.classList];
       if (event.key !== "Enter") return;
-      if (!elClass.includes("todo__name-input")) return;
-      this.sort();
-      this.#buildCard(card);
+      if (elClass.includes("card__name-input")) {
+        this.#name = event.target.value;
+        this.#isEditingName = false;
+        this.sort();
+        this.#buildCard(card);
+      }
+      if (!elClass.includes("todo__name-input")) {
+        this.sort();
+        this.#buildCard(card);
+      }
     });
 
     return card;
@@ -91,19 +108,32 @@ export default class TodoCard {
 
   #constructCardComponents() {
     const nameWrapper = this.#constructElement("div", "card__name-wrapper");
-    const name = this.#constructElement("p", "card__name");
+    let name;
     const todosWrapper = this.#constructElement("div", "card__todos-wrapper");
 
-    name.textContent = this.#name;
+    if (!this.#isEditingName) {
+      name = this.#constructElement("p", "card__name");
+      name.textContent = this.#name;
+    }
+    else {
+      name = this.#constructElement("input", "card__name-input");
+      name.setAttribute("placeholder", "Enter card name...");
+      name.setAttribute("value", this.#name);
+    }
 
     nameWrapper.appendChild(name);
     todosWrapper.append(...this.#todos.map(todo => todo.constructTodo()));
     return {nameWrapper, todosWrapper};
   }
 
-  #constructElement(tagName, className) {
+  #constructElement(tagName, classNames) {
     const tag = document.createElement(tagName);
-    tag.classList.add(className);
+    if (typeof classNames === 'string') {
+      tag.classList.add(classNames);
+    }
+    else if (Array.isArray(classNames)) {
+      classNames.forEach(className => tag.classList.add(className));
+    }
     return tag;
   }
 
