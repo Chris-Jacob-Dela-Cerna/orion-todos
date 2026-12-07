@@ -98,6 +98,27 @@ body {
   user-select: none;
 }
 
+.card__name-input,
+.todo__name-input {
+  background-color: var(--clr-950-white);
+  border: 1px solid var(--clr-grey);
+  border-radius: 8px;
+  color: var(--clr-600-black);
+
+  width: 100%;
+  padding: 0.1rem 0.4rem;
+
+  &:focus { outline: 0; }
+}
+
+.card__name-input {
+  font-size: 0.95rem;
+  font-weight: bold;
+
+  height: 2.3rem;
+  margin-left: -0.4rem;
+}
+
 .card__todos-wrapper {
   display: flex;
   flex-direction: column;
@@ -148,18 +169,10 @@ body {
 }
 
 .todo__name-input {
-  background-color: var(--clr-950-white);
-  border: 1px solid var(--clr-grey);
-  border-radius: 4px;
-  color: var(--clr-600-black);
   font-size: 0.9rem;
 
   height: 1.7rem;
-  width: 100%;
-  padding: 0.1rem 0.3rem;
   margin-left: -0.2rem;
-
-  &:focus { outline: 0; }
 }
 
 .todo__priority-level {
