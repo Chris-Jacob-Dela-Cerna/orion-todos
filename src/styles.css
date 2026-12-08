@@ -86,17 +86,37 @@ body {
 
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
+  gap: 1.2rem;
 }
 
-.card__name-wrapper {
+.card__header {
   padding-left: 0.5rem;
+  padding-right: 0.2rem;
+
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .card__name {
   font-size: 1.05rem;
   font-weight: bold;
   user-select: none;
+
+  flex: 1 0 auto;
+}
+
+.card__sort-by {
+  border: 1px solid var(--clr-800-white);
+  border-radius: 10px;
+  cursor: pointer;
+
+  height: 2rem;
+  padding: 0.25rem;
+
+  flex: 0 0 1rem;
+
+  &:hover { background-color: var(--clr-950-white); }
 }
 
 .card__name-input,
@@ -119,7 +139,7 @@ body {
   margin-left: -0.4rem;
 }
 
-.card__todos-wrapper {
+.card__todos {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;

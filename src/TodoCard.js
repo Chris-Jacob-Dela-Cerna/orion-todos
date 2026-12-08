@@ -127,14 +127,15 @@ export default class TodoCard {
 
   #buildCard(card) {
     card.replaceChildren();
-    const {nameWrapper, todosWrapper} = this.#constructCardComponents();
-    card.append(nameWrapper, todosWrapper);
+    const {header, todos} = this.#constructCardComponents();
+    card.append(header, todos);
   }
 
   #constructCardComponents() {
-    const nameWrapper = this.#constructElement("div", "card__name-wrapper");
+    const header = this.#constructElement("div", "card__header");
     let name;
-    const todosWrapper = this.#constructElement("div", "card__todos-wrapper");
+    const sortBy = this.#constructElement("img", "card__sort-by");
+    const todos = this.#constructElement("div", "card__todos");
 
 
     if (!this.isEditingName) {
@@ -147,10 +148,24 @@ export default class TodoCard {
       name.setAttribute("value", this.name);
     }
 
+    const sortByIconTable = {
+      nameAscending: { src: nameAscendingIcon, alt: "Name Ascending" },
+      nameDescending: { src: nameDescendingIcon, alt: "Name Descending" },
+      dueDateAscending: { src: dueDateAscendingIcon, alt: "Due Date Ascending" },
+      dueDateDescending: { src: dueDateDescendingIcon, alt: "Due Date Descending" },
+      lastModifiedAscending: { src: lastModifiedAscendingIcon, alt: "Last Modified Ascending" },
+      lastModifiedDescending: { src: lastModifiedDescendingIcon, alt: "Last Modified Descending" },
+      priorityLevelAscending: { src: priorityLevelAscendingIcon, alt: "Priority Level Ascending" },
+      priorityLevelDescending: { src: priorityLevelDescendingIcon, alt: "Priority Level Descending" }
+    }
 
-    nameWrapper.append(name);
-    todosWrapper.append(...this.todos.map(todo => todo.constructTodo()));
-    return {nameWrapper, todosWrapper};
+    sortBy.setAttribute("src", sortByIconTable[this.sortBy]["src"]);
+    sortBy.setAttribute("alt", sortByIconTable[this.sortBy]["alt"]);
+
+
+    header.append(name, sortBy);
+    todos.append(...this.todos.map(todo => todo.constructTodo()));
+    return {header, todos};
   }
 
   #constructElement(tagName, classNames) {
