@@ -34,6 +34,7 @@ let framePending = false;
 //    ===============================
 
 function loadGrid() {
+  const scrollPosition = document.documentElement.scrollTop;
   grid.replaceChildren();
 
   const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
@@ -41,6 +42,8 @@ function loadGrid() {
 
   deck.cards.forEach(card => columns[getMinColumn(columns)].push(card));
   columns.forEach(column => grid.appendChild(buildColumn(column)));
+
+  document.documentElement.scrollTop = scrollPosition;
 }
 
 
@@ -84,3 +87,5 @@ const observer = new ResizeObserver(() => {
 });
 
 observer.observe(grid);
+
+loadGrid();

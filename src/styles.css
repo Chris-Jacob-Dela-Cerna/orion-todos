@@ -60,6 +60,7 @@ body {
 
 .todos-grid {
   margin-top: 2rem;
+  margin-bottom: 6rem;
 
   display: flex;
   gap: 2rem;
