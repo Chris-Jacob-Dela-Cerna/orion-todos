@@ -1,9 +1,5 @@
 
-import checkedBoxIcon from "./img/checkbox-checked.png";
-import uncheckedBoxIcon from "./img/checkbox-unchecked.png";
-import lowPriorityIcon from "./img/priority-bar-low.png";
-import mediumPriorityIcon from "./img/priority-bar-medium.png";
-import highPriorityIcon from "./img/priority-bar-high.png";
+import iconTable from "./icon-table.js";
 
 
 export default class Todo {
@@ -140,12 +136,12 @@ export default class Todo {
 
 
     if (this.isChecked) {
-      checkBox.setAttribute("src", checkedBoxIcon);
-      checkBox.setAttribute("alt", "Checked Box");
+      checkBox.setAttribute("src", iconTable["checkedBox"]["src"]);
+      checkBox.setAttribute("alt", iconTable["checkedBox"]["alt"]);
     }
     else {
-      checkBox.setAttribute("src", uncheckedBoxIcon);
-      checkBox.setAttribute("alt", "Unchecked Box");
+      checkBox.setAttribute("src", iconTable["uncheckedBox"]["src"]);
+      checkBox.setAttribute("alt", iconTable["uncheckedBox"]["alt"]);
     }
 
     if (!this.isEditingName) {
@@ -160,16 +156,16 @@ export default class Todo {
 
     switch (this.priorityLevel) {
       case 1:
-        priorityLevel.setAttribute("src", lowPriorityIcon);
-        priorityLevel.setAttribute("alt", "Low Priority Bar");
+        priorityLevel.setAttribute("src", iconTable["lowPriority"]["src"]);
+        priorityLevel.setAttribute("alt", iconTable["lowPriority"]["alt"]);
         break;
       case 2:
-        priorityLevel.setAttribute("src", mediumPriorityIcon);
-        priorityLevel.setAttribute("alt", "Medium Priority Bar");
+        priorityLevel.setAttribute("src", iconTable["mediumPriority"]["src"]);
+        priorityLevel.setAttribute("alt", iconTable["mediumPriority"]["alt"]);
         break;
       case 3:
-        priorityLevel.setAttribute("src", highPriorityIcon);
-        priorityLevel.setAttribute("alt", "High Priority Bar");
+        priorityLevel.setAttribute("src", iconTable["highPriority"]["src"]);
+        priorityLevel.setAttribute("alt", iconTable["highPriority"]["alt"]);
         break;
     }
 

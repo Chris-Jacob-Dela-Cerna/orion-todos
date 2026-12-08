@@ -1,6 +1,6 @@
 
 import TodoCard from "./TodoCard.js";
-import sortingTable from "./sortingTable.js";
+import sortingTable from "./sorting-table.js";
 
 export default class TodoDeck {
 

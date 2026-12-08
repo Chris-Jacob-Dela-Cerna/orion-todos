@@ -1,15 +1,7 @@
 
-import nameAscendingIcon from "./img/name-ascending.png";
-import nameDescendingIcon from "./img/name-descending.png";
-import dueDateAscendingIcon from "./img/due-date-ascending.png";
-import dueDateDescendingIcon from "./img/due-date-descending.png";
-import lastModifiedAscendingIcon from "./img/last-modified-ascending.png";
-import lastModifiedDescendingIcon from "./img/last-modified-descending.png";
-import priorityLevelAscendingIcon from "./img/priority-level-ascending.png";
-import priorityLevelDescendingIcon from "./img/priority-level-descending.png";
-
 import Todo from "./Todo.js";
-import sortingTable from "./sortingTable.js";
+import iconTable from "./icon-table.js";
+import sortingTable from "./sorting-table.js";
 
 
 export default class TodoCard {
@@ -148,19 +140,8 @@ export default class TodoCard {
       name.setAttribute("value", this.name);
     }
 
-    const sortByIconTable = {
-      nameAscending: { src: nameAscendingIcon, alt: "Name Ascending" },
-      nameDescending: { src: nameDescendingIcon, alt: "Name Descending" },
-      dueDateAscending: { src: dueDateAscendingIcon, alt: "Due Date Ascending" },
-      dueDateDescending: { src: dueDateDescendingIcon, alt: "Due Date Descending" },
-      lastModifiedAscending: { src: lastModifiedAscendingIcon, alt: "Last Modified Ascending" },
-      lastModifiedDescending: { src: lastModifiedDescendingIcon, alt: "Last Modified Descending" },
-      priorityLevelAscending: { src: priorityLevelAscendingIcon, alt: "Priority Level Ascending" },
-      priorityLevelDescending: { src: priorityLevelDescendingIcon, alt: "Priority Level Descending" }
-    }
-
-    sortBy.setAttribute("src", sortByIconTable[this.sortBy]["src"]);
-    sortBy.setAttribute("alt", sortByIconTable[this.sortBy]["alt"]);
+    sortBy.setAttribute("src", iconTable[this.sortBy]["src"]);
+    sortBy.setAttribute("alt", iconTable[this.sortBy]["alt"]);
 
 
     header.append(name, sortBy);
