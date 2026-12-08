@@ -71,17 +71,6 @@ export default class Todo {
     const todo = this.#constructElement("div", "todo");
     this.#buildTodo(todo);
 
-    todo.addEventListener("click", event => {
-      const elClasses = [...event.target.classList];
-      if (elClasses.includes("todo__checkbox")) {
-        this.isChecked = !this.isChecked;
-        this.#buildTodo(todo);
-      }
-      if (elClasses.includes("todo__priority-level")) {
-        this.priorityLevel < 3 ? ++this.priorityLevel : this.priorityLevel = 1;
-        this.#buildTodo(todo);
-      }
-    });
 
     todo.addEventListener("dblclick", event => {
       const elClasses = [...event.target.classList];
@@ -104,6 +93,22 @@ export default class Todo {
         this.#buildTodo(todo);
       }
     });
+
+    todo.addEventListener("mousedown", event => {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("todo__checkbox")) {
+        this.isChecked = !this.isChecked;
+        this.#buildTodo(todo);
+      }
+      if (elClasses.includes("todo__priority-level")) {
+        if (event.button === 0)
+          this.priorityLevel = this.priorityLevel < 3 ? ++this.priorityLevel : 1;
+        else if (event.button === 2)
+          this.priorityLevel = this.priorityLevel > 1 ? --this.priorityLevel : 3;
+        this.#buildTodo(todo);
+      }
+    });
+
 
     return todo;
   }

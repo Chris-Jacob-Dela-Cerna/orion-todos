@@ -117,7 +117,7 @@ body {
 
   flex: 0 0 1rem;
 
-  &:active { background-color: var(--clr-950-white); }
+  &:hover { background-color: var(--clr-950-white); }
 }
 
 .card__name-input,

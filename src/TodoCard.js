@@ -65,32 +65,6 @@ export default class TodoCard {
     const card = this.#constructElement("div", "card");
     this.#buildCard(card);
 
-    card.addEventListener("mousedown", event => {
-      const elClasses = [...event.target.classList];
-      if (elClasses.includes("card__sort-by")) {
-        const sortByModes = [
-          "nameAscending", "nameDescending",
-          "dueDateAscending", "dueDateDescending",
-          "lastModifiedAscending", "lastModifiedDescending",
-          "priorityLevelAscending", "priorityLevelDescending"
-        ]
-
-        let sortByIdx = sortByModes.indexOf(this.sortBy);
-        if (event.button === 0)
-          sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0
-        if (event.button === 2)
-          sortByIdx = sortByIdx > 0 ? --sortByIdx : sortByModes.length - 1
-
-        this.sortBy = sortByModes[sortByIdx];
-        this.#sort();
-        this.#buildCard(card);
-      }
-      if (elClasses.includes("todo__checkbox")
-        ||elClasses.includes("todo__priority-level")) {
-        this.#sort();
-        this.#buildCard(card);
-      };
-    });
 
     card.addEventListener("contextmenu", event => {
       event.preventDefault();
@@ -132,8 +106,38 @@ export default class TodoCard {
       }
     });
 
+    card.addEventListener("mousedown", event => {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("card__sort-by")) {
+        const sortByModes = [
+          "nameAscending", "nameDescending",
+          "dueDateAscending", "dueDateDescending",
+          "lastModifiedAscending", "lastModifiedDescending",
+          "priorityLevelAscending", "priorityLevelDescending"
+        ];
+
+        let sortByIdx = sortByModes.indexOf(this.sortBy);
+        if (event.button === 0)
+          sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0;
+        else if (event.button === 2)
+          sortByIdx = sortByIdx > 0 ? --sortByIdx : sortByModes.length - 1;
+
+        this.sortBy = sortByModes[sortByIdx];
+        this.#sort();
+        this.#buildCard(card);
+      }
+      if (elClasses.includes("todo__checkbox")
+        ||elClasses.includes("todo__priority-level")) {
+        this.#sort();
+        this.#buildCard(card);
+      };
+    });
+
+
     return card;
   }
+
+
 
 
   #buildCard(card) {
