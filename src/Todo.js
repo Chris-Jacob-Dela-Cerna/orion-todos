@@ -88,11 +88,15 @@ export default class Todo {
       }
     });
 
-    todo.addEventListener("keypress", event => {
+    todo.addEventListener("keyup", event => {
       const elClass = [...event.target.classList];
-      if (event.key !== "Enter") return;
-      if (elClass.includes("todo__name-input")) {
+      if (!elClass.includes("todo__name-input")) return;
+      if (event.key === "Enter") {
         this.#name = event.target.value;
+        this.#isEditingName = false;
+        this.#buildTodo(todo);
+      }
+      else if (event.key === "Escape") {
         this.#isEditingName = false;
         this.#buildTodo(todo);
       }

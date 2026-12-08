@@ -77,18 +77,25 @@ export default class TodoCard {
       }
     });
 
-    card.addEventListener("keypress", event => {
+    card.addEventListener("keyup", event => {
       const elClass = [...event.target.classList];
-      if (event.key !== "Enter") return;
       if (elClass.includes("card__name-input")) {
-        this.#name = event.target.value;
-        this.#isEditingName = false;
-        this.sort();
-        this.#buildCard(card);
+        if (event.key === "Enter") {
+          this.#name = event.target.value;
+          this.#isEditingName = false;
+          this.sort();
+          this.#buildCard(card);
+        }
+        else if (event.key === "Escape") {
+          this.#isEditingName = false;
+          this.#buildCard(card);
+        }
       }
-      if (!elClass.includes("todo__name-input")) {
-        this.sort();
-        this.#buildCard(card);
+      else if (elClass.includes("todo__name-input")) {
+        if (event.key === "Enter" || event.key === "Escape") {
+          this.sort();
+          this.#buildCard(card);
+        }
       }
     });
 
