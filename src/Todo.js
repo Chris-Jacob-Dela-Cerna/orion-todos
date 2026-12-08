@@ -63,6 +63,13 @@ export default class Todo {
     this.#priorityLevel = priorityLevel;
   }
 
+  get isEditingName() {
+    return this.#isEditingName;
+  }
+  set isEditingName(isEditingName) {
+    this.#isEditingName = isEditingName;
+  }
+
 
   constructTodo() {
     const todo = this.#constructElement("div", "todo");
@@ -71,11 +78,11 @@ export default class Todo {
     todo.addEventListener("click", event => {
       const elClass = [...event.target.classList];
       if (elClass.includes("todo__checkbox")) {
-        this.#isChecked = !this.#isChecked;
+        this.isChecked = !this.isChecked;
         this.#buildTodo(todo);
       }
       if (elClass.includes("todo__priority-level")) {
-        this.priorityLevel < 3 ? ++this.#priorityLevel : this.#priorityLevel = 1;
+        this.priorityLevel < 3 ? ++this.priorityLevel : this.priorityLevel = 1;
         this.#buildTodo(todo);
       }
     });
@@ -83,7 +90,7 @@ export default class Todo {
     todo.addEventListener("dblclick", event => {
       const elClass = [...event.target.classList];
       if (elClass.includes("todo__name")) {
-        this.#isEditingName = true;
+        this.isEditingName = true;
         this.#buildTodo(todo);
       }
     });
@@ -92,12 +99,12 @@ export default class Todo {
       const elClass = [...event.target.classList];
       if (!elClass.includes("todo__name-input")) return;
       if (event.key === "Enter") {
-        this.#name = event.target.value;
-        this.#isEditingName = false;
+        this.name = event.target.value;
+        this.isEditingName = false;
         this.#buildTodo(todo);
       }
       else if (event.key === "Escape") {
-        this.#isEditingName = false;
+        this.isEditingName = false;
         this.#buildTodo(todo);
       }
     });
@@ -141,17 +148,17 @@ export default class Todo {
       checkBox.setAttribute("alt", "Unchecked Box");
     }
 
-    if (!this.#isEditingName) {
+    if (!this.isEditingName) {
       name = this.#constructElement("p", "todo__name");
-      name.textContent = this.#name;
+      name.textContent = this.name;
     }
     else {
       name = this.#constructElement("input", "todo__name-input");
       name.setAttribute("placeholder", "Enter todo name...");
-      name.setAttribute("value", this.#name);
+      name.setAttribute("value", this.name);
     }
 
-    switch (this.#priorityLevel) {
+    switch (this.priorityLevel) {
       case 1:
         priorityLevel.setAttribute("src", lowPriorityIcon);
         priorityLevel.setAttribute("alt", "Low Priority Bar");
