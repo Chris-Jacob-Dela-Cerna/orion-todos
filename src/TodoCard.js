@@ -65,45 +65,53 @@ export default class TodoCard {
     const card = this.#constructElement("div", "card");
     this.#buildCard(card);
 
-    card.addEventListener("click", event => {
-      const elClass = [...event.target.classList];
-
-      if (elClass.includes("card__sort-by")) {
+    card.addEventListener("mousedown", event => {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("card__sort-by")) {
         const sortByModes = [
           "nameAscending", "nameDescending",
           "dueDateAscending", "dueDateDescending",
           "lastModifiedAscending", "lastModifiedDescending",
           "priorityLevelAscending", "priorityLevelDescending"
         ]
+
         let sortByIdx = sortByModes.indexOf(this.sortBy);
-        sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0;
+        if (event.button === 0)
+          sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0
+        if (event.button === 2)
+          sortByIdx = sortByIdx > 0 ? --sortByIdx : sortByModes.length - 1
+
         this.sortBy = sortByModes[sortByIdx];
         this.#sort();
         this.#buildCard(card);
       }
-      if (elClass.includes("todo__checkbox")
-        ||elClass.includes("todo__priority-level")) {
+      if (elClasses.includes("todo__checkbox")
+        ||elClasses.includes("todo__priority-level")) {
         this.#sort();
         this.#buildCard(card);
       };
     });
 
+    card.addEventListener("contextmenu", event => {
+      event.preventDefault();
+    });
+
     card.addEventListener("dblclick", event => {
-      const elClass = [...event.target.classList];
-      if (elClass.includes("card__name")) {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("card__name")) {
         this.isEditingName = true;
         this.#sort();
         this.#buildCard(card);
       }
-      if (elClass.includes("todo__name")) {
+      if (elClasses.includes("todo__name")) {
         this.#sort();
         this.#buildCard(card);
       }
     });
 
     card.addEventListener("keyup", event => {
-      const elClass = [...event.target.classList];
-      if (elClass.includes("card__name-input")) {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("card__name-input")) {
         if (event.key === "Enter") {
           this.name = event.target.value;
           this.isEditingName = false;
@@ -116,7 +124,7 @@ export default class TodoCard {
           this.#buildCard(card);
         }
       }
-      else if (elClass.includes("todo__name-input")) {
+      else if (elClasses.includes("todo__name-input")) {
         if (event.key === "Enter" || event.key === "Escape") {
           this.#sort();
           this.#buildCard(card);

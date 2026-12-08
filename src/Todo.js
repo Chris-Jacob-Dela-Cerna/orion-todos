@@ -72,28 +72,28 @@ export default class Todo {
     this.#buildTodo(todo);
 
     todo.addEventListener("click", event => {
-      const elClass = [...event.target.classList];
-      if (elClass.includes("todo__checkbox")) {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("todo__checkbox")) {
         this.isChecked = !this.isChecked;
         this.#buildTodo(todo);
       }
-      if (elClass.includes("todo__priority-level")) {
+      if (elClasses.includes("todo__priority-level")) {
         this.priorityLevel < 3 ? ++this.priorityLevel : this.priorityLevel = 1;
         this.#buildTodo(todo);
       }
     });
 
     todo.addEventListener("dblclick", event => {
-      const elClass = [...event.target.classList];
-      if (elClass.includes("todo__name")) {
+      const elClasses = [...event.target.classList];
+      if (elClasses.includes("todo__name")) {
         this.isEditingName = true;
         this.#buildTodo(todo);
       }
     });
 
     todo.addEventListener("keyup", event => {
-      const elClass = [...event.target.classList];
-      if (!elClass.includes("todo__name-input")) return;
+      const elClasses = [...event.target.classList];
+      if (!elClasses.includes("todo__name-input")) return;
       if (event.key === "Enter") {
         this.name = event.target.value;
         this.isEditingName = false;
