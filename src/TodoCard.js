@@ -67,10 +67,24 @@ export default class TodoCard {
 
     card.addEventListener("click", event => {
       const elClass = [...event.target.classList];
+
+      if (elClass.includes("card__sort-by")) {
+        const sortByModes = [
+          "nameAscending", "nameDescending",
+          "dueDateAscending", "dueDateDescending",
+          "lastModifiedAscending", "lastModifiedDescending",
+          "priorityLevelAscending", "priorityLevelDescending"
+        ]
+        let sortByIdx = sortByModes.indexOf(this.sortBy);
+        sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0;
+        this.sortBy = sortByModes[sortByIdx];
+        this.sort();
+        this.#buildCard(card);
+      }
       if (elClass.includes("todo__checkbox")
         ||elClass.includes("todo__priority-level")) {
-          this.sort();
-          this.#buildCard(card);
+        this.sort();
+        this.#buildCard(card);
       };
     });
 
@@ -98,6 +112,7 @@ export default class TodoCard {
         }
         else if (event.key === "Escape") {
           this.isEditingName = false;
+          this.sort();
           this.#buildCard(card);
         }
       }
