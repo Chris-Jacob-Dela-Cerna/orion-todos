@@ -50,7 +50,7 @@ export default class TodoCard {
   }
   set todos(todos) {
     this.#todos = todos;
-    this.sort();
+    this.#sort();
   }
 
   get isEditingName() {
@@ -78,12 +78,12 @@ export default class TodoCard {
         let sortByIdx = sortByModes.indexOf(this.sortBy);
         sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0;
         this.sortBy = sortByModes[sortByIdx];
-        this.sort();
+        this.#sort();
         this.#buildCard(card);
       }
       if (elClass.includes("todo__checkbox")
         ||elClass.includes("todo__priority-level")) {
-        this.sort();
+        this.#sort();
         this.#buildCard(card);
       };
     });
@@ -92,11 +92,11 @@ export default class TodoCard {
       const elClass = [...event.target.classList];
       if (elClass.includes("card__name")) {
         this.isEditingName = true;
-        this.sort();
+        this.#sort();
         this.#buildCard(card);
       }
       if (elClass.includes("todo__name")) {
-        this.sort();
+        this.#sort();
         this.#buildCard(card);
       }
     });
@@ -107,28 +107,24 @@ export default class TodoCard {
         if (event.key === "Enter") {
           this.name = event.target.value;
           this.isEditingName = false;
-          this.sort();
+          this.#sort();
           this.#buildCard(card);
         }
         else if (event.key === "Escape") {
           this.isEditingName = false;
-          this.sort();
+          this.#sort();
           this.#buildCard(card);
         }
       }
       else if (elClass.includes("todo__name-input")) {
         if (event.key === "Enter" || event.key === "Escape") {
-          this.sort();
+          this.#sort();
           this.#buildCard(card);
         }
       }
     });
 
     return card;
-  }
-
-  sort() {
-    this.todos.sort(sortingTable[this.sortBy]);
   }
 
 
@@ -177,6 +173,10 @@ export default class TodoCard {
 
   #parseTodos(todos) {
     return todos.map(todo => new Todo(todo));
+  }
+
+  #sort() {
+    this.todos.sort(sortingTable[this.sortBy]);
   }
 
 }
