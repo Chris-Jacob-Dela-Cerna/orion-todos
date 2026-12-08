@@ -52,9 +52,14 @@ function buildColumn(column) {
   return gridColumn;
 }
 
-function constructElement(tagName, className) {
+function constructElement(tagName, classNames) {
   const tag = document.createElement(tagName);
-  tag.classList.add(className);
+  if (typeof classNames === 'string') {
+    tag.classList.add(classNames);
+  }
+  else if (Array.isArray(classNames)) {
+    classNames.forEach(className => tag.classList.add(className));
+  }
   return tag;
 }
 
