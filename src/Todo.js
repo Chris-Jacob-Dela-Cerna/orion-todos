@@ -151,6 +151,7 @@ export default class Todo {
 
     if (!this.isEditingName) {
       name = this.#constructElement("p", "todo__name");
+      name.setAttribute("title", "Double-click to Edit");
       name.textContent = this.name;
     }
     else {
@@ -163,14 +164,17 @@ export default class Todo {
       case 1:
         priorityLevel.setAttribute("src", iconTable["lowPriority"]["src"]);
         priorityLevel.setAttribute("alt", iconTable["lowPriority"]["alt"]);
+        priorityLevel.setAttribute("title", iconTable["lowPriority"]["title"]);
         break;
       case 2:
         priorityLevel.setAttribute("src", iconTable["mediumPriority"]["src"]);
         priorityLevel.setAttribute("alt", iconTable["mediumPriority"]["alt"]);
+        priorityLevel.setAttribute("title", iconTable["mediumPriority"]["title"]);
         break;
       case 3:
         priorityLevel.setAttribute("src", iconTable["highPriority"]["src"]);
         priorityLevel.setAttribute("alt", iconTable["highPriority"]["alt"]);
+        priorityLevel.setAttribute("title", iconTable["highPriority"]["title"]);
         break;
     }
 
