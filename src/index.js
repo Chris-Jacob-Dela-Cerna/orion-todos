@@ -51,11 +51,11 @@ function loadPageElements() {
   dateToday.textContent = format(date, "MMMM dd, yyyy");
 
   const scrollPosition = document.documentElement.scrollTop;
-  loadGrid();
+  buildGrid();
   document.documentElement.scrollTop = scrollPosition;
 }
 
-function loadGrid() {
+function buildGrid() {
   grid.replaceChildren();
   const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
   const columns = deck.constructColumns(columnCount);
