@@ -2,6 +2,7 @@
 //               IMPORTS
 //    ===============================
 
+import { format, addDays } from "date-fns";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
 
@@ -14,6 +15,7 @@ import "./styles.css";
 //    ===============================
 
 const grid = document.getElementById("todos-grid");
+const dateToday = document.getElementById("date-today");
 
 
 
@@ -21,21 +23,23 @@ const grid = document.getElementById("todos-grid");
 //                CONFIG
 //    ===============================
 
+const date = Date();
 const deck = new TodoDeck(exampleDeck);
 const gridColumnWidth = 24;
 const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 let framePending = false;
-
 const observer = new ResizeObserver(() => {
   if (framePending) return;
 
   framePending = true;
   requestAnimationFrame(() => {
     framePending = false;
-    loadGrid();
+    loadPageElements();
   })
 });
+
+
 
 
 
@@ -43,15 +47,19 @@ const observer = new ResizeObserver(() => {
 //                 CORE
 //    ===============================
 
-function loadGrid() {
-  const scrollPosition = document.documentElement.scrollTop;
+function loadPageElements() {
+  dateToday.textContent = format(date, "MMMM dd, yyyy");
 
+  const scrollPosition = document.documentElement.scrollTop;
+  loadGrid();
+  document.documentElement.scrollTop = scrollPosition;
+}
+
+function loadGrid() {
   grid.replaceChildren();
   const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
   const columns = deck.constructColumns(columnCount);
   grid.append(...columns);
-
-  document.documentElement.scrollTop = scrollPosition;
 }
 
 
@@ -60,5 +68,5 @@ function loadGrid() {
 //            INITIALIZATION
 //    ===============================
 
-loadGrid();
+loadPageElements();
 observer.observe(grid);

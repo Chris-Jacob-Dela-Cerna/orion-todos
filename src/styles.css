@@ -111,6 +111,7 @@ body {
   border-radius: 10px;
   box-shadow: 0 0 1px 1px var(--clr-black-10p);
   cursor: pointer;
+  user-select: none;
 
   height: 2rem;
   padding: 0.25rem;
@@ -227,5 +228,5 @@ body {
 
 .mt-n1cqw         { margin-top: -0.8cqw; }
 .mt-4             { margin-top: 1rem }
-.p-3              { padding: 0.75rem; }
+.p-4              { padding: 1rem; }
 .pb-10            { padding-bottom: 2.4rem; }

@@ -136,6 +136,7 @@ export default class Todo {
     const checkBox = this.#constructElement("img", "todo__checkbox");
     const details = this.#constructElement("div", "todo__details");
     let name;
+    const dueDate = this.#constructElement("div", "todo__details");
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
 
@@ -160,6 +161,8 @@ export default class Todo {
       name.setAttribute("value", this.name);
     }
 
+    dueDate.textContent = this.dueDate;
+
     switch (this.priorityLevel) {
       case 1:
         priorityLevel.setAttribute("src", iconTable["lowPriority"]["src"]);
@@ -180,7 +183,7 @@ export default class Todo {
 
 
     checkBoxWrapper.appendChild(checkBox);
-    details.appendChild(name);
+    details.append(name, dueDate);
     priorityLevelWrapper.appendChild(priorityLevel);
     return { checkBoxWrapper, details, priorityLevelWrapper };
   }
