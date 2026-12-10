@@ -1,5 +1,5 @@
 
-import { parse } from "date-fns";
+import { format, parse, isSameDay, isSameYear } from "date-fns";
 import iconTable from "./icon-table.js";
 
 
@@ -167,7 +167,13 @@ export default class Todo {
       name.setAttribute("value", this.name);
     }
 
-    dueDate.textContent = this.dueDate;
+    const today = new Date();
+    let timeFormat = "";
+    if (!isSameDay(today, this.dueDate)) {
+      timeFormat += isSameYear(today, this.dueDate) ? "MMM d 'at' " : "MMM d, yyyy 'at' ";
+    }
+    timeFormat += this.dueDate.getMinutes() === "00" ? "h a" : "h:mm a";
+    dueDate.textContent = format(this.dueDate, timeFormat);
 
     switch (this.priorityLevel) {
       case 1:
