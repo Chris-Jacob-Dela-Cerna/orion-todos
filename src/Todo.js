@@ -1,4 +1,5 @@
 
+import { parse } from "date-fns";
 import iconTable from "./icon-table.js";
 
 
@@ -15,9 +16,9 @@ export default class Todo {
 
   constructor({name, dueDate, isChecked, lastModified, priorityLevel}) {
     this.name = name;
-    this.dueDate = dueDate;
+    this.dueDate = parse(dueDate, "yyyy-MM-dd HH:mm", new Date());
     this.isChecked = isChecked;
-    this.lastModified = lastModified;
+    this.lastModified = parse(lastModified, "yyyy-MM-dd HH:mm", new Date());
     this.priorityLevel = priorityLevel;
 
     this.isEditingName = false;
@@ -86,6 +87,7 @@ export default class Todo {
       if (event.key === "Enter") {
         this.name = event.target.value;
         this.isEditingName = false;
+        this.lastModified = new Date();
         this.#buildTodo(todo);
       }
       else if (event.key === "Escape") {
@@ -140,7 +142,7 @@ export default class Todo {
     const checkBox = this.#constructElement("img", "todo__checkbox");
     const details = this.#constructElement("div", "todo__details");
     let name;
-    // const dueDate = this.#constructElement("div", "todo__details");
+    const dueDate = this.#constructElement("div", "todo__details");
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
 
@@ -165,7 +167,7 @@ export default class Todo {
       name.setAttribute("value", this.name);
     }
 
-    // dueDate.textContent = this.dueDate;
+    dueDate.textContent = this.dueDate;
 
     switch (this.priorityLevel) {
       case 1:
@@ -187,8 +189,7 @@ export default class Todo {
 
 
     checkBoxWrapper.appendChild(checkBox);
-    // details.append(name, dueDate);
-    details.append(name);
+    details.append(name, dueDate);
     priorityLevelWrapper.appendChild(priorityLevel);
     return { checkBoxWrapper, details, priorityLevelWrapper };
   }

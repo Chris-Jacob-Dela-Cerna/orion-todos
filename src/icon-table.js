@@ -17,7 +17,7 @@ import highPriorityIcon from "./img/priority-bar-high.png";
 export default {
   nameAscending: { src: nameAscendingIcon, alt: "Name Ascending", title: "Sort by:\nName\nAscending\n\nClick to Change" },
   nameDescending: { src: nameDescendingIcon, alt: "Name Descending", title: "Sort by:\nName\nDescending\n\nClick to Change" },
-  dueDateAscending: { src: dueDateAscendingIcon, alt: "Due Date Ascending", title: "Sort by\n:Due Date\nAscending\n\nClick to Change" },
+  dueDateAscending: { src: dueDateAscendingIcon, alt: "Due Date Ascending", title: "Sort by:\NDue Date\nAscending\n\nClick to Change" },
   dueDateDescending: { src: dueDateDescendingIcon, alt: "Due Date Descending", title: "Sort by:\nDue Date\nDescending\n\nClick to Change" },
   lastModifiedAscending: { src: lastModifiedAscendingIcon, alt: "Last Modified Ascending", title: "Sort by:\nLast Modified\nAscending\n\nClick to Change" },
   lastModifiedDescending: { src: lastModifiedDescendingIcon, alt: "Last Modified Descending", title: "Sort by:\nLast Modified\nDescending\n\nClick to Change" },
