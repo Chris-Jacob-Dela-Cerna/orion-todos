@@ -23,11 +23,11 @@
 :root {
   --clr-black-10p: rgb(0, 0, 0, 0.1);
   --clr-600-black: rgb(60, 60, 60);
+  --clr-100-black: rgb(110, 110, 110);
   --clr-grey: rgb(128, 128, 128);
   --clr-white: rgb(255, 255, 255);
   --clr-950-white: rgb(245, 245, 245);
   --clr-800-white: rgb(225, 225, 225);
-  --clr-450-white: rgb(110, 110, 110);
 }
 
 
@@ -82,7 +82,7 @@ body {
   border-radius: 1.2rem;
   box-shadow: 0 2px 6px var(--clr-black-10p);
 
-  padding: 1.4rem 1rem 2rem 1rem;
+  padding: 1.8rem 1rem;
 
   display: flex;
   flex-direction: column;
@@ -188,7 +188,12 @@ body {
 }
 
 .todo__name {
-  color: var(--clr-450-white);
+  color: var(--clr-100-black);
+}
+
+.checked-todo .todo__name {
+  color: var(--clr-grey);
+  text-decoration: line-through;
 }
 
 .todo__name-input {

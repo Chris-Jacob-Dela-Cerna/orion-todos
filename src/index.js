@@ -2,7 +2,7 @@
 //               IMPORTS
 //    ===============================
 
-import { format, addDays } from "date-fns";
+import { format } from "date-fns";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
 
