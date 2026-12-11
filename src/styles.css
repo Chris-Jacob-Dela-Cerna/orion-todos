@@ -24,7 +24,7 @@
   --clr-black-10p: rgb(0, 0, 0, 0.1);
   --clr-600-black: rgb(60, 60, 60);
   --clr-100-black: rgb(110, 110, 110);
-  --clr-blue-50: rgb(240, 250, 250);
+  --clr-blue-50: rgb(245, 250, 250);
   --clr-750-blue-200: rgb(150, 165, 185);
   --clr-450-blue-300: rgb(70, 85, 105);
   --clr-grey: rgb(128, 128, 128);
@@ -35,6 +35,7 @@
   --clr-750-red-800: rgb(185, 30, 30);
   --clr-white: rgb(255, 255, 255);
   --clr-950-white: rgb(245, 245, 245);
+  --clr-900-white-100: rgb(205, 215, 225);
   --clr-800-white: rgb(225, 225, 225);
   --clr-100-white: rgb(145, 145, 145);
 
@@ -47,9 +48,11 @@
 /*    ===============================    */
 
 * {
+  border: 0;
   box-sizing: border-box;
   font-family: Plus Jakarta Sans;
   list-style: none;
+  outline: 0;
   text-decoration: none;
 
   margin: 0;
@@ -91,6 +94,7 @@ body {
   border: 1px solid var(--clr-950-white);
   border-radius: 1.2rem;
   box-shadow: 0 2px 6px var(--clr-black-10p);
+  user-select: none;
 
   padding: 1.8rem 1rem;
 
@@ -110,7 +114,6 @@ body {
 .card__name {
   font-size: 1.05rem;
   font-weight: bold;
-  user-select: none;
 
   margin-top: 0.25rem;
 
@@ -122,7 +125,6 @@ body {
   border-radius: 10px;
   box-shadow: 0 0 1px 1px var(--clr-black-10p);
   cursor: pointer;
-  user-select: none;
 
   height: 2rem;
   padding: 0.25rem;
@@ -136,14 +138,11 @@ body {
 .card__name-input,
 .todo__name-input {
   background-color: var(--clr-950-white);
-  border: 0;
   border-bottom: 1px solid var(--clr-grey);
   color: var(--clr-600-black);
 
   width: 100%;
   padding: 0.1rem 0.4rem;
-
-  &:focus { outline: 0; }
 }
 
 .card__name-input {
@@ -165,7 +164,6 @@ body {
 .todo {
   border: 1px solid var(--clr-white);
   border-radius: 0.6rem;
-  user-select: none;
 
   min-height: 2.2rem;
 
@@ -240,6 +238,8 @@ body {
 }
 
 .todo__name-input {
+  font-size: 1rem;
+
   height: 1.5rem;
   margin-left: -0.25rem;
   margin-top: -0.1rem;
@@ -262,12 +262,14 @@ body {
 
 .justify-center   { justify-content: center; }
 
-.border-b-solid   { border-bottom: 1px solid }
-.border-grey      { border-color: var(--clr-grey) }
+.border-b-solid   { border-bottom: 1px solid; }
+.border-light-grey      { border-color: var(--clr-900-white-100) }
 
 .text-4-3cqw-6    { font-size: clamp(1rem, 3cqw, 1.5rem); }
 .text-8-6cqw-12   { font-size: clamp(2rem, 6cqw, 3rem); }
 .tracking-p32     { letter-spacing: 0.08rem; }
+
+.select-none      { user-select: none; }
 
 .h-20             { height: 5rem; }
 .h-100p           { height: 100%; }
