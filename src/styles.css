@@ -111,6 +111,11 @@ body {
   gap: 1rem;
 }
 
+.card__name,
+.todo__name {
+  overflow-wrap: anywhere;
+}
+
 .card__name {
   font-size: 1.05rem;
   font-weight: bold;
