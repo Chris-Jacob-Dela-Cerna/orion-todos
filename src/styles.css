@@ -183,8 +183,8 @@ body {
 }
 
 .todo__checkbox {
-  height: 1.3rem;
-  width: 1.3rem;
+  height: 1.2rem;
+  width: 1.2rem;
 }
 
 .todo__details {
@@ -204,19 +204,30 @@ body {
   text-decoration: line-through;
 }
 
-.todo__dueDate {
+.todo__due-date {
   background-color: var(--clr-blue-50);
   border-radius: 6px;
   color: var(--clr-450-blue-300);
   font-size: 0.7rem;
   font-weight: bold;
+  letter-spacing: 0.08rem;
 
   width: fit-content;
   margin-top: 0.5rem;
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.6rem;
 }
 
-.checked-todo .todo__dueDate {
+.todo__close-due {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.todo__pass-due {
+  background: #FEE2E2;
+  color: #B91C1C;
+}
+
+.checked-todo .todo__due-date {
   background: var(--clr-blue-50);
   color: var(--clr-750-blue-200);
 }

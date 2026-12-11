@@ -1,5 +1,5 @@
 
-import { format, parse, isSameDay, isSameYear } from "date-fns";
+import { format, parse, addDays, isSameDay, isSameYear, isWithinInterval, isBefore } from "date-fns";
 import iconTable from "./icon-table.js";
 
 
@@ -142,7 +142,7 @@ export default class Todo {
     const checkBox = this.#constructElement("img", "todo__checkbox");
     const details = this.#constructElement("div", "todo__details");
     let name;
-    const dueDate = this.#constructElement("div", "todo__dueDate");
+    const dueDate = this.#constructElement("div", "todo__due-date");
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
 
@@ -174,6 +174,19 @@ export default class Todo {
     }
     timeFormat += this.dueDate.getMinutes() === "00" ? "h a" : "h:mm a";
     dueDate.textContent = format(this.dueDate, timeFormat);
+
+    const isWithinTwoDays = isWithinInterval(today, {
+      start: addDays(this.dueDate, -2),
+      end: this.dueDate
+    })
+    if (isWithinTwoDays)
+      dueDate.classList.add("todo__close-due");
+    else
+      dueDate.classList.remove("todo__close-due");
+    if (isBefore(this.dueDate, today))
+      dueDate.classList.add("todo__pass-due");
+    else
+      dueDate.classList.remove("todo__pass-due");
 
     switch (this.priorityLevel) {
       case 1:
