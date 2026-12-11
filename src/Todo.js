@@ -142,7 +142,7 @@ export default class Todo {
     const checkBox = this.#constructElement("img", "todo__checkbox");
     const details = this.#constructElement("div", "todo__details");
     let name;
-    const dueDate = this.#constructElement("div", "todo__details");
+    const dueDate = this.#constructElement("div", "todo__dueDate");
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
 

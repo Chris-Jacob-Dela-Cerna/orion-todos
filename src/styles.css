@@ -24,10 +24,15 @@
   --clr-black-10p: rgb(0, 0, 0, 0.1);
   --clr-600-black: rgb(60, 60, 60);
   --clr-100-black: rgb(110, 110, 110);
+  --clr-blue-50: rgb(240, 250, 250);
+  --clr-750-blue-200: rgb(150, 165, 185);
+  --clr-450-blue-300: rgb(70, 85, 105);
   --clr-grey: rgb(128, 128, 128);
+  --clr-red-800: rgb(245, 80, 100);
   --clr-white: rgb(255, 255, 255);
   --clr-950-white: rgb(245, 245, 245);
   --clr-800-white: rgb(225, 225, 225);
+  --clr-100-white: rgb(145, 145, 145);
 }
 
 
@@ -125,8 +130,8 @@ body {
 .card__name-input,
 .todo__name-input {
   background-color: var(--clr-950-white);
-  border: 1px solid var(--clr-grey);
-  border-radius: 8px;
+  border: 0;
+  border-bottom: 1px solid var(--clr-grey);
   color: var(--clr-600-black);
 
   width: 100%;
@@ -138,7 +143,8 @@ body {
 .card__name-input {
   font-size: 1.05rem;
 
-  height: 2.3rem;
+  height: 2rem;
+  margin-bottom: -0.1rem;
   margin-left: -0.4rem;
 }
 
@@ -158,15 +164,15 @@ body {
   min-height: 2.2rem;
 
   display: flex;
-  align-items: center;
 
   &:hover { border: 1px solid var(--clr-800-white); }
 }
 
 .todo__checkbox-wrapper,
 .todo__priority-level-wrapper {
+  padding: 0.6rem 0;
+
   display: flex;
-  align-items: center;
   flex: 0 0 2.2rem;
   justify-content: center;
 }
@@ -177,35 +183,55 @@ body {
 }
 
 .todo__checkbox {
-  height: 55%;
-  width: 55%;
+  height: 1.3rem;
+  width: 1.3rem;
 }
 
 .todo__details {
-  padding: 0.5rem;
+  padding: 0.55rem;
 
   flex: 1 1 auto;
 }
 
 .todo__name {
   color: var(--clr-100-black);
+
+  padding-left: 0.15rem;
 }
 
 .checked-todo .todo__name {
-  color: var(--clr-grey);
+  color: var(--clr-100-white);
   text-decoration: line-through;
+}
+
+.todo__dueDate {
+  background-color: var(--clr-blue-50);
+  border-radius: 6px;
+  color: var(--clr-450-blue-300);
+  font-size: 0.7rem;
+  font-weight: bold;
+
+  width: fit-content;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.6rem;
+}
+
+.checked-todo .todo__dueDate {
+  background: var(--clr-blue-50);
+  color: var(--clr-750-blue-200);
 }
 
 .todo__name-input {
   font-size: 1rem;
 
-  height: 1.9rem;
+  height: 1.5rem;
   margin-left: -0.25rem;
+  margin-top: -0.1rem;
 }
 
 .todo__priority-level {
-  height: 70%;
-  width: 70%;
+  height: 1.6rem;
+  width: 1.6rem;
 }
 
 
