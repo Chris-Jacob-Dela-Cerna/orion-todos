@@ -1,6 +1,8 @@
 
 import TodoCard from "./TodoCard.js";
+import constructElement from "./construct-element.js";
 import sortingTable from "./sorting-table.js";
+
 
 export default class TodoDeck {
 
@@ -39,23 +41,11 @@ export default class TodoDeck {
     return columns;
   }
 
-
   #constructColumn(column) {
-    const gridColumn = this.#constructElement("div", "todos-grid__column");
+    const gridColumn = constructElement("div", "todos-grid__column");
     const cards = column.map(card => card.constructCard());
     gridColumn.append(...cards);
     return gridColumn;
-  }
-
-  #constructElement(tagName, classNames) {
-    const tag = document.createElement(tagName);
-    if (typeof classNames === "string") {
-      tag.classList.add(classNames);
-    }
-    else if (Array.isArray(classNames)) {
-      classNames.forEach(className => tag.classList.add(className));
-    }
-    return tag;
   }
 
   #getMinColumn(columns) {

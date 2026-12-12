@@ -1,5 +1,6 @@
 
 import { format, parse, isBefore, isToday, isTomorrow, isWithinInterval, addDays } from "date-fns";
+import constructElement from "./construct-element.js";
 import iconTable from "./icon-table.js";
 
 
@@ -69,7 +70,7 @@ export default class Todo {
 
 
   constructTodo() {
-    const todo = this.#constructElement("div", "todo");
+    const todo = constructElement("div", "todo");
     this.#buildTodo(todo);
 
 
@@ -126,25 +127,16 @@ export default class Todo {
     todo.append(checkBoxWrapper, details, priorityLevelWrapper);
   }
 
-  #constructElement(tagName, classNames) {
-    const tag = document.createElement(tagName);
-    if (typeof classNames === 'string')
-      tag.classList.add(classNames);
-    else if (Array.isArray(classNames))
-      classNames.forEach(className => tag.classList.add(className));
-    return tag;
-  }
-
   #constructTodoComponents() {
-    const checkBoxWrapper = this.#constructElement("div", "todo__checkbox-wrapper");
-    const checkBox = this.#constructElement("img", "todo__checkbox");
-    const details = this.#constructElement("div", "todo__details");
+    const checkBoxWrapper = constructElement("div", "todo__checkbox-wrapper");
+    const checkBox = constructElement("img", "todo__checkbox");
+    const details = constructElement("div", "todo__details");
     let name;
-    const dueDate = this.#constructElement("div", "todo__due-date");
-    const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
-    const priorityLevel = this.#constructElement("img", "todo__priority-level");
-    const deleteBtn = this.#constructElement("button", "todo__delete-btn");
-    const deleteIcon = this.#constructElement("img", "todo__delete-icon");
+    const dueDate = constructElement("div", "todo__due-date");
+    const priorityLevelWrapper = constructElement("div", "todo__priority-level-wrapper");
+    const priorityLevel = constructElement("img", "todo__priority-level");
+    const deleteBtn = constructElement("button", "todo__delete-btn");
+    const deleteIcon = constructElement("img", "todo__delete-icon");
 
 
     if (this.isChecked) {
@@ -157,12 +149,12 @@ export default class Todo {
     }
 
     if (!this.isEditingName) {
-      name = this.#constructElement("p", "todo__name");
+      name = constructElement("p", "todo__name");
       name.title = "Double-click to Edit";
       name.textContent = this.name;
     }
     else {
-      name = this.#constructElement("input", "todo__name-input");
+      name = constructElement("input", "todo__name-input");
       name.setAttribute("placeholder", "Enter todo name...");
       name.setAttribute("value", this.name);
     }

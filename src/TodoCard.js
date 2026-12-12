@@ -1,5 +1,6 @@
 
 import Todo from "./Todo.js";
+import constructElement from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import sortingTable from "./sorting-table.js";
 
@@ -62,7 +63,7 @@ export default class TodoCard {
 
 
   constructCard() {
-    const card = this.#constructElement("div", "card");
+    const card = constructElement("div", "card");
     this.#buildCard(card);
 
 
@@ -147,21 +148,21 @@ export default class TodoCard {
   }
 
   #constructCardComponents() {
-    const header = this.#constructElement("div", "card__header");
+    const header = constructElement("div", "card__header");
     let name;
-    const sortBy = this.#constructElement("img", "card__sort-by");
-    const todos = this.#constructElement("div", "card__todos");
-    const deleteBtn = this.#constructElement("button", "card__delete-btn");
-    const deleteIcon = this.#constructElement("img", "card__delete-icon");
+    const sortBy = constructElement("img", "card__sort-by");
+    const todos = constructElement("div", "card__todos");
+    const deleteBtn = constructElement("button", "card__delete-btn");
+    const deleteIcon = constructElement("img", "card__delete-icon");
 
 
     if (!this.isEditingName) {
-      name = this.#constructElement("p", "card__name");
+      name = constructElement("p", "card__name");
       name.title = "Double-click to Edit";
       name.textContent = this.name;
     }
     else {
-      name = this.#constructElement("input", "card__name-input");
+      name = constructElement("input", "card__name-input");
       name.setAttribute("placeholder", "Enter card name...");
       name.setAttribute("value", this.name);
     }
@@ -181,17 +182,6 @@ export default class TodoCard {
     header.append(name, sortBy);
     todos.append(...this.todos.map(todo => todo.constructTodo()));
     return {header, todos, deleteBtn};
-  }
-
-  #constructElement(tagName, classNames) {
-    const tag = document.createElement(tagName);
-    if (typeof classNames === 'string') {
-      tag.classList.add(classNames);
-    }
-    else if (Array.isArray(classNames)) {
-      classNames.forEach(className => tag.classList.add(className));
-    }
-    return tag;
   }
 
   #parseTodos(todos) {
