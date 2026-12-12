@@ -142,8 +142,8 @@ export default class TodoCard {
 
   #buildCard(card) {
     card.replaceChildren();
-    const {header, todos} = this.#constructCardComponents();
-    card.append(header, todos);
+    const {header, todos, deleteBtn} = this.#constructCardComponents();
+    card.append(header, todos, deleteBtn);
   }
 
   #constructCardComponents() {
@@ -151,6 +151,8 @@ export default class TodoCard {
     let name;
     const sortBy = this.#constructElement("img", "card__sort-by");
     const todos = this.#constructElement("div", "card__todos");
+    const deleteBtn = this.#constructElement("button", "card__delete-btn");
+    const deleteIcon = this.#constructElement("img", "card__delete-icon");
 
 
     if (!this.isEditingName) {
@@ -168,10 +170,17 @@ export default class TodoCard {
     sortBy.alt = iconTable[this.sortBy]["alt"];
     sortBy.title = iconTable[this.sortBy]["title"];
 
+    deleteIcon.src = iconTable["greyTrash"]["src"]
+    deleteIcon.title = iconTable["greyTrash"]["alt"];
+    deleteIcon.title = iconTable["greyTrash"]["title"];
+    deleteBtn.addEventListener("mouseout", () => deleteIcon.src = iconTable["greyTrash"]["src"]);
+    deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
+    deleteBtn.appendChild(deleteIcon);
+
 
     header.append(name, sortBy);
     todos.append(...this.todos.map(todo => todo.constructTodo()));
-    return {header, todos};
+    return {header, todos, deleteBtn};
   }
 
   #constructElement(tagName, classNames) {

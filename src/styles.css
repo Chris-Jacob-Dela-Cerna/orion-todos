@@ -104,6 +104,8 @@ body {
 
   padding: 1.8rem 1rem;
 
+  position: relative;
+
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
@@ -169,6 +171,48 @@ body {
   flex-direction: column;
   gap: 0.2rem;
 }
+
+.card__delete-btn,
+.todo__delete-btn {
+  background-color: inherit;
+  cursor: pointer;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__delete-btn {
+  background-color: inherit;
+  border: 1px solid var(--clr-800-white);
+  border-radius: 15px;
+  box-shadow: 0 0 1px 1px var(--clr-black-10p);
+
+  height: 1.9rem;
+  width: 1.9rem;
+  padding: 0.35rem;
+
+  position: absolute;
+  top: -12px;
+  right: -12px;
+}
+
+.card__delete-btn:hover,
+.todo__delete-btn:hover {
+  background-color: var(--clr-red-125);
+}
+
+.card__delete-icon,
+.todo__delete-icon {
+  height: 100%;
+  width: 100%;
+}
+
+.card:hover .card__delete-btn,
+.todo:hover .todo__delete-btn {
+  display: flex;
+}
+
 
 
 
@@ -263,30 +307,12 @@ body {
 }
 
 .todo__delete-btn {
-  display: none;
-}
+  border-radius: 6px;
 
-.todo:hover {
-  .todo__delete-btn {
-    background-color: inherit;
-    border-radius: 6px;
-    cursor: pointer;
-
-    height: 1.5rem;
-    width: 1.5rem;
-    margin-top: 0.4rem;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .todo__delete-btn:hover { background-color: var(--clr-red-125); }
-
-  .todo__delete-icon {
-    height: 70%;
-    width: 70%;
-  }
+  height: 1.5rem;
+  width: 1.5rem;
+  margin-top: 0.4rem;
+  padding: 0.23rem;
 }
 
 

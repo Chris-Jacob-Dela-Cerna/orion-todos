@@ -30,6 +30,6 @@ export default {
   lowPriority: { src: lowPriorityIcon, alt: "Low Priority Bar", title: "Priority: Low\n\nClick to change" },
   mediumPriority: { src: mediumPriorityIcon, alt: "Medium Priority Bar", title: "Priority: Medium\n\nClick to change" },
   highPriority: { src: highPriorityIcon, alt: "High Priority Bar", title: "Priority: High\n\nClick to change" },
-  greyTrash: { src: greyTrashIcon, alt: "Trash", title: "Click to permanently delete" },
-  redTrash: { src: redTrashIcon, alt: "Trash", title: "Click to permanently delete" },
+  greyTrash: { src: greyTrashIcon, alt: "Trash", title: "Click to remove" },
+  redTrash: { src: redTrashIcon, alt: "Trash", title: "Click to remove" },
 }
