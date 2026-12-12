@@ -155,7 +155,7 @@ export default class TodoCard {
 
     if (!this.isEditingName) {
       name = this.#constructElement("p", "card__name");
-      name.setAttribute("title", "Double-click to Edit");
+      name.title = "Double-click to Edit";
       name.textContent = this.name;
     }
     else {
@@ -164,9 +164,9 @@ export default class TodoCard {
       name.setAttribute("value", this.name);
     }
 
-    sortBy.setAttribute("src", iconTable[this.sortBy]["src"]);
-    sortBy.setAttribute("alt", iconTable[this.sortBy]["alt"]);
-    sortBy.setAttribute("title", iconTable[this.sortBy]["title"]);
+    sortBy.src = iconTable[this.sortBy]["src"];
+    sortBy.alt = iconTable[this.sortBy]["alt"];
+    sortBy.title = iconTable[this.sortBy]["title"];
 
 
     header.append(name, sortBy);

@@ -128,12 +128,10 @@ export default class Todo {
 
   #constructElement(tagName, classNames) {
     const tag = document.createElement(tagName);
-    if (typeof classNames === 'string') {
+    if (typeof classNames === 'string')
       tag.classList.add(classNames);
-    }
-    else if (Array.isArray(classNames)) {
+    else if (Array.isArray(classNames))
       classNames.forEach(className => tag.classList.add(className));
-    }
     return tag;
   }
 
@@ -145,20 +143,22 @@ export default class Todo {
     const dueDate = this.#constructElement("div", "todo__due-date");
     const priorityLevelWrapper = this.#constructElement("div", "todo__priority-level-wrapper");
     const priorityLevel = this.#constructElement("img", "todo__priority-level");
+    const deleteBtn = this.#constructElement("button", "todo__delete-btn");
+    const deleteIcon = this.#constructElement("img", "todo__delete-icon");
 
 
     if (this.isChecked) {
-      checkBox.setAttribute("src", iconTable["checkedBox"]["src"]);
-      checkBox.setAttribute("alt", iconTable["checkedBox"]["alt"]);
+      checkBox.src = iconTable["checkedBox"]["src"];
+      checkBox.alt = iconTable["checkedBox"]["alt"];
     }
     else {
-      checkBox.setAttribute("src", iconTable["uncheckedBox"]["src"]);
-      checkBox.setAttribute("alt", iconTable["uncheckedBox"]["alt"]);
+      checkBox.src = iconTable["uncheckedBox"]["src"];
+      checkBox.alt = iconTable["uncheckedBox"]["alt"];
     }
 
     if (!this.isEditingName) {
       name = this.#constructElement("p", "todo__name");
-      name.setAttribute("title", "Double-click to Edit");
+      name.title = "Double-click to Edit";
       name.textContent = this.name;
     }
     else {
@@ -190,26 +190,33 @@ export default class Todo {
 
     switch (this.priorityLevel) {
       case 1:
-        priorityLevel.setAttribute("src", iconTable["lowPriority"]["src"]);
-        priorityLevel.setAttribute("alt", iconTable["lowPriority"]["alt"]);
-        priorityLevel.setAttribute("title", iconTable["lowPriority"]["title"]);
+        priorityLevel.src = iconTable["lowPriority"]["src"];
+        priorityLevel.alt = iconTable["lowPriority"]["alt"];
+        priorityLevel.title = iconTable["lowPriority"]["title"];
         break;
       case 2:
-        priorityLevel.setAttribute("src", iconTable["mediumPriority"]["src"]);
-        priorityLevel.setAttribute("alt", iconTable["mediumPriority"]["alt"]);
-        priorityLevel.setAttribute("title", iconTable["mediumPriority"]["title"]);
+        priorityLevel.src = iconTable["mediumPriority"]["src"];
+        priorityLevel.alt = iconTable["mediumPriority"]["alt"];
+        priorityLevel.title = iconTable["mediumPriority"]["title"];
         break;
       case 3:
-        priorityLevel.setAttribute("src", iconTable["highPriority"]["src"]);
-        priorityLevel.setAttribute("alt", iconTable["highPriority"]["alt"]);
-        priorityLevel.setAttribute("title", iconTable["highPriority"]["title"]);
+        priorityLevel.src = iconTable["highPriority"]["src"];
+        priorityLevel.alt = iconTable["highPriority"]["alt"];
+        priorityLevel.title = iconTable["highPriority"]["title"];
         break;
     }
+
+    deleteIcon.src = iconTable["greyTrash"]["src"]
+    deleteIcon.title = iconTable["greyTrash"]["alt"];
+    deleteIcon.title = iconTable["greyTrash"]["title"];
+    deleteBtn.addEventListener("mouseout", () => deleteIcon.src = iconTable["greyTrash"]["src"]);
+    deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
+    deleteBtn.appendChild(deleteIcon);
 
 
     checkBoxWrapper.appendChild(checkBox);
     details.append(name, dueDate);
-    priorityLevelWrapper.appendChild(priorityLevel);
+    priorityLevelWrapper.append(priorityLevel, deleteBtn);
     return { checkBoxWrapper, details, priorityLevelWrapper };
   }
 
