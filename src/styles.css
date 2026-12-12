@@ -24,8 +24,12 @@
   --clr-black-10p: rgb(0, 0, 0, 0.1);
   --clr-600-black: rgb(60, 60, 60);
   --clr-100-black: rgb(110, 110, 110);
+  --clr-blue-150: rgb(225, 235, 255);
   --clr-blue-50: rgb(245, 250, 250);
   --clr-blue-50-75p: rgb(245, 250, 250, 0.75);
+  --clr-950-blue-50: rgb(225, 230, 240);
+  --clr-800-blue-850: rgb(30, 80, 215);
+  --clr-500-blue-250: rgb(90, 105, 125);
   --clr-750-blue-200: rgb(150, 165, 185);
   --clr-450-blue-300: rgb(70, 85, 105);
   --clr-grey: rgb(128, 128, 128);
@@ -39,7 +43,6 @@
   --clr-900-white-100: rgb(200, 210, 220);
   --clr-800-white: rgb(225, 225, 225);
   --clr-100-white: rgb(145, 145, 145);
-
 }
 
 
@@ -94,6 +97,16 @@ body {
 }
 
 
+
+.card-wrapper {
+  background-color: var(--clr-950-blue-50);
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 6px var(--clr-black-10p);
+  color: var(--clr-500-blue-250);
+
+  display: flex;
+  flex-direction: column;
+}
 
 .card {
   background-color: var(--clr-white);
@@ -211,6 +224,23 @@ body {
 .card:hover .card__delete-btn,
 .todo:hover .todo__delete-btn {
   display: flex;
+}
+
+.card__add-todo {
+  border-radius: 0 0 16px 16px;
+  cursor: pointer;
+
+  height: 4.2rem;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card__add-todo:hover {
+  background-color: var(--clr-blue-150);
+  color: var(--clr-800-blue-850);
 }
 
 

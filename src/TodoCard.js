@@ -134,11 +134,14 @@ export default class TodoCard {
       };
     });
 
+    const cardWrapper = constructElement("div", "card-wrapper");
+    const addTodoBtn = constructElement("btn", "card__add-todo")
+    addTodoBtn.textContent = "Add todo";
 
-    return card;
+
+    cardWrapper.append(card, addTodoBtn);
+    return cardWrapper;
   }
-
-
 
 
   #buildCard(card) {
