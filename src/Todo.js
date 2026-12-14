@@ -1,5 +1,5 @@
 
-import { format, parse, isBefore, isToday, isTomorrow, isWithinInterval, addDays } from "date-fns";
+import { format, parse, isBefore, isToday, isTomorrow, isWithinInterval, addDays, getMinutes } from "date-fns";
 import constructElement from "./construct-element.js";
 import iconTable from "./icon-table.js";
 
@@ -127,17 +127,8 @@ export default class Todo {
     todo.append(checkBoxWrapper, details, priorityLevelWrapper);
   }
 
-  #constructTodoComponents() {
-    const checkBoxWrapper = constructElement("div", "todo__checkbox-wrapper");
+  #constructCheckbox() {
     const checkBox = constructElement("img", "todo__checkbox");
-    const details = constructElement("div", "todo__details");
-    let name;
-    const dueDate = constructElement("div", "todo__due-date");
-    const priorityLevelWrapper = constructElement("div", "todo__priority-level-wrapper");
-    const priorityLevel = constructElement("img", "todo__priority-level");
-    const deleteBtn = constructElement("button", "todo__delete-btn");
-    const deleteIcon = constructElement("img", "todo__delete-icon");
-
 
     if (this.isChecked) {
       checkBox.src = iconTable["checkedBox"]["src"];
@@ -147,6 +138,12 @@ export default class Todo {
       checkBox.src = iconTable["uncheckedBox"]["src"];
       checkBox.alt = iconTable["uncheckedBox"]["alt"];
     }
+
+    return checkBox;
+  }
+
+  #constructName() {
+    let name;
 
     if (!this.isEditingName) {
       name = constructElement("p", "todo__name");
@@ -159,12 +156,18 @@ export default class Todo {
       name.setAttribute("value", this.name);
     }
 
+    return name;
+  }
+
+  #constructDueDate() {
+    const dueDate = constructElement("div", "todo__due-date");
+
     const today = new Date();
     let timeFormat =
       isToday(this.dueDate) ? "'Today at' " :
       isTomorrow(this.dueDate) ? "'Tomorrow at' " :
       "MMM d 'at' ";
-    timeFormat += this.dueDate.getMinutes() === "00" ? "h a" : "h:mm a";
+    timeFormat += getMinutes(this.dueDate) === 0 ? "h a" : "h:mm a";
     dueDate.textContent = format(this.dueDate, timeFormat);
 
     const isWithinTwoDays = isWithinInterval(today, {
@@ -179,6 +182,12 @@ export default class Todo {
       dueDate.classList.add("todo__pass-due");
     else
       dueDate.classList.remove("todo__pass-due");
+
+    return dueDate;
+  }
+
+  #constructPriorityLevel() {
+    const priorityLevel = constructElement("img", "todo__priority-level");
 
     switch (this.priorityLevel) {
       case 1:
@@ -198,6 +207,13 @@ export default class Todo {
         break;
     }
 
+    return priorityLevel;
+  }
+
+  #constructDeleteBtn() {
+    const deleteBtn = constructElement("button", "todo__delete-btn");
+    const deleteIcon = constructElement("img", "todo__delete-icon");
+
     deleteIcon.src = iconTable["greyTrash"]["src"]
     deleteIcon.title = iconTable["greyTrash"]["alt"];
     deleteIcon.title = iconTable["greyTrash"]["title"];
@@ -205,10 +221,24 @@ export default class Todo {
     deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
     deleteBtn.appendChild(deleteIcon);
 
+    return deleteBtn;
+  }
 
+  #constructTodoComponents() {
+    const checkBoxWrapper = constructElement("div", "todo__checkbox-wrapper");
+    const checkBox = this.#constructCheckbox();
     checkBoxWrapper.appendChild(checkBox);
+
+    const details = constructElement("div", "todo__details");
+    const name = this.#constructName();
+    const dueDate = this.#constructDueDate();
     details.append(name, dueDate);
+
+    const priorityLevelWrapper = constructElement("div", "todo__priority-level-wrapper");
+    const priorityLevel = this.#constructPriorityLevel();
+    const deleteBtn = this.#constructDeleteBtn();
     priorityLevelWrapper.append(priorityLevel, deleteBtn);
+
     return { checkBoxWrapper, details, priorityLevelWrapper };
   }
 
