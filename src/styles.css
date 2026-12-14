@@ -190,7 +190,6 @@ body {
   background-color: inherit;
   cursor: pointer;
 
-  display: none;
   align-items: center;
   justify-content: center;
 }
@@ -201,13 +200,15 @@ body {
   border-radius: 15px;
   box-shadow: 0 0 1px 1px var(--clr-black-10p);
 
-  height: 1.9rem;
-  width: 1.9rem;
+  height: 2rem;
+  width: 2rem;
   padding: 0.35rem;
 
   position: absolute;
-  top: -12px;
-  right: -12px;
+  top: -10px;
+  right: -10px;
+
+  display: none;
 }
 
 .card__delete-btn:hover,
@@ -215,15 +216,14 @@ body {
   background-color: var(--clr-red-125);
 }
 
+.card:hover .card__delete-btn {
+  display: flex;
+}
+
 .card__delete-icon,
 .todo__delete-icon {
   height: 100%;
   width: 100%;
-}
-
-.card:hover .card__delete-btn,
-.todo:hover .todo__delete-btn {
-  display: flex;
 }
 
 .card__add-todo {
@@ -251,6 +251,7 @@ body {
   border-radius: 0.6rem;
 
   min-height: 2.2rem;
+  padding: 0 0.5rem;
 
   display: flex;
   gap: 0.55rem;
@@ -263,9 +264,9 @@ body {
   padding: 0.6rem 0;
 
   display: flex;
-  align-items: center;
-  flex: 0 0 2.2rem;
-  flex-direction: column;
+  flex: 0 0 auto;
+  flex-direction: row;
+  gap: 0.4rem;
 }
 
 .todo__checkbox,
@@ -279,7 +280,7 @@ body {
 }
 
 .todo__details {
-  padding: 0.55rem 0;
+  padding: 0.5rem;
 
   flex: 1 1 auto;
 }
@@ -334,6 +335,7 @@ body {
 .todo__priority-level {
   height: 1.6rem;
   width: 1.6rem;
+  margin-top: -0.05rem;
 }
 
 .todo__delete-btn {
@@ -341,8 +343,9 @@ body {
 
   height: 1.45rem;
   width: 1.45rem;
-  margin-top: 0.4rem;
   padding: 0.2rem;
+
+  display: flex;
 }
 
 
