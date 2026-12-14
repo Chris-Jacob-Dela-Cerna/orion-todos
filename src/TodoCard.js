@@ -63,6 +63,7 @@ export default class TodoCard {
 
 
   constructCard() {
+    const cardWrapper = constructElement("div", "card-wrapper");
     const card = constructElement("div", "card");
     this.#buildCard(card);
 
@@ -134,9 +135,16 @@ export default class TodoCard {
       };
     });
 
-    const cardWrapper = constructElement("div", "card-wrapper");
-    const addTodoBtn = constructElement("btn", "card__add-todo")
-    addTodoBtn.textContent = "Add todo";
+    const addTodoBtn = constructElement("btn", "card__add-todo-btn");
+    const addTodoIcon = constructElement("img", "card__add-todo-icon");
+    const addTodoText = constructElement("span", "card__add-todo-text");
+    addTodoIcon.src = iconTable["greyAdd"]["src"]
+    addTodoIcon.alt = iconTable["greyAdd"]["alt"];
+    addTodoIcon.title = iconTable["greyAdd"]["title"];
+    addTodoBtn.addEventListener("mouseout", () => addTodoIcon.src = iconTable["greyAdd"]["src"]);
+    addTodoBtn.addEventListener("mouseover", () => addTodoIcon.src = iconTable["blueAdd"]["src"]);
+    addTodoText.textContent = "Add todo";
+    addTodoBtn.append(addTodoIcon, addTodoText);
 
 
     cardWrapper.append(card, addTodoBtn);
@@ -175,7 +183,7 @@ export default class TodoCard {
     sortBy.title = iconTable[this.sortBy]["title"];
 
     deleteIcon.src = iconTable["greyTrash"]["src"]
-    deleteIcon.title = iconTable["greyTrash"]["alt"];
+    deleteIcon.alt = iconTable["greyTrash"]["alt"];
     deleteIcon.title = iconTable["greyTrash"]["title"];
     deleteBtn.addEventListener("mouseout", () => deleteIcon.src = iconTable["greyTrash"]["src"]);
     deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);

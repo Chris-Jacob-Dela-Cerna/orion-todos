@@ -14,6 +14,8 @@ import mediumPriorityIcon from "./img/priority-bar-medium.png";
 import highPriorityIcon from "./img/priority-bar-high.png";
 import greyTrashIcon from "./img/trash-grey.png";
 import redTrashIcon from "./img/trash-red.png";
+import greyAddIcon from "./img/add-circle-grey.png";
+import blueAddIcon from "./img/add-circle-blue.png";
 
 
 export default {
@@ -83,5 +85,15 @@ export default {
     src: redTrashIcon,
     alt: "Trash",
     title: "Click to remove"
+  },
+  greyAdd: {
+    src: greyAddIcon,
+    alt: "Add",
+    title: "Click to add a todo"
+  },
+  blueAdd: {
+    src: blueAddIcon,
+    alt: "Add",
+    title: "Click to add a todo"
   },
 }
