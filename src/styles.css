@@ -332,6 +332,33 @@ body {
   color: var(--clr-750-blue-200);
 }
 
+.todo__add-due-btn {
+  background-color: var(--clr-blue-50);
+  border-radius: 6px;
+  cursor: pointer;
+
+  width: fit-content;
+  margin-top: 0.4rem;
+  padding: 0.3rem 0.4rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo__add-due-btn:hover {
+  background-color: var(--clr-blue-150);
+}
+
+.checked-todo .todo__add-due-btn {
+  display: none;
+}
+
+.todo__add-due-icon {
+  height: 1rem;
+  width: 1rem;
+}
+
 .todo__name-input {
   font-size: 1rem;
 

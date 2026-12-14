@@ -12,7 +12,7 @@ export default class Todo {
   #lastModified;
   #priorityLevel;
 
-  #isEditingName = false;
+  #isEditingName;
 
 
   constructor({name, dueDate, isChecked, lastModified, priorityLevel}) {
@@ -28,6 +28,7 @@ export default class Todo {
     return this.#name;
   }
   set name(name) {
+    this.#isEditingName = false;
     this.#name = name;
   }
 
@@ -35,7 +36,11 @@ export default class Todo {
     return this.#dueDate;
   }
   set dueDate(dueDate) {
-    this.#dueDate = parse(dueDate, "yyyy-MM-dd HH:mm", new Date());
+    if (dueDate === null) {
+      this.#dueDate = dueDate;
+    }
+    else
+      this.#dueDate = parse(dueDate, "yyyy-MM-dd HH:mm", new Date());
   }
 
   get isChecked() {
@@ -59,13 +64,6 @@ export default class Todo {
     this.#priorityLevel = priorityLevel;
   }
 
-  get isEditingName() {
-    return this.#isEditingName;
-  }
-  set isEditingName(isEditingName) {
-    this.#isEditingName = isEditingName;
-  }
-
 
   constructTodo() {
     const todo = constructElement("div", "todo");
@@ -84,7 +82,6 @@ export default class Todo {
       if (nameInput) {
         if (event.key === "Enter") {
           this.name = event.target.value;
-          this.isEditingName = false;
           this.lastModified = format(new Date(), "yyyy-MM-dd HH:mm");
           this.#buildTodo(todo);
         }
@@ -125,20 +122,13 @@ export default class Todo {
     todo.append(checkboxWrapper, details, priorityLevelWrapper);
   }
 
-
   #constructCheckbox() {
     const checkbox = constructElement("img", "todo__checkbox")
-    if (this.isChecked) {
-      checkbox.src = iconTable["checkedBox"]["src"];
-      checkbox.alt = iconTable["checkedBox"]["alt"];
-    }
-    else {
-      checkbox.src = iconTable["uncheckedBox"]["src"];
-      checkbox.alt = iconTable["uncheckedBox"]["alt"];
-    }
+    const status = this.isChecked ? "checkedBox" : "uncheckedBox";
+    checkbox.src = iconTable[status]["src"];
+    checkbox.alt = iconTable[status]["alt"];
     return checkbox;
   }
-
 
   #constructName() {
     let name;
@@ -155,11 +145,22 @@ export default class Todo {
     return name;
   }
 
-
   #constructDueDate() {
-    const dueDate = constructElement("div", "todo__due-date");
+    if (this.dueDate === null) {
+      const addDueBtn = constructElement("btn", "todo__add-due-btn");
+      const addDueIcon = constructElement("img", "todo__add-due-icon");
+      addDueIcon.src = iconTable["greyAdd"]["src"]
+      addDueIcon.alt = iconTable["greyAdd"]["alt"];
+      addDueIcon.title = iconTable["greyAdd"]["title"];
+      addDueBtn.addEventListener("mouseout", () => addDueIcon.src = iconTable["greyAdd"]["src"]);
+      addDueBtn.addEventListener("mouseover", () => addDueIcon.src = iconTable["blueAdd"]["src"]);
+      addDueBtn.appendChild(addDueIcon);
+      return addDueBtn;
+    }
 
+    const dueDate = constructElement("div", "todo__due-date");
     const today = new Date();
+
     let timeFormat =
       isToday(this.dueDate) ? "'Today at' " :
       isTomorrow(this.dueDate) ? "'Tomorrow at' " :
@@ -171,10 +172,12 @@ export default class Todo {
       start: addDays(this.dueDate, -2),
       end: this.dueDate
     })
+
     if (isWithinTwoDays)
       dueDate.classList.add("todo__close-due");
     else
       dueDate.classList.remove("todo__close-due");
+
     if (isBefore(this.dueDate, today))
       dueDate.classList.add("todo__pass-due");
     else
@@ -183,7 +186,6 @@ export default class Todo {
     return dueDate;
   }
 
-
   #constructPriorityLevel() {
     const priorityLevel = constructElement("img", "todo__priority-level");
     const levels = {
@@ -191,13 +193,14 @@ export default class Todo {
       2: "mediumPriority",
       3: "highPriority"
     };
-    const priority = levels[this.priorityLevel];
-    priorityLevel.src = iconTable[priority]["src"];
-    priorityLevel.alt = iconTable[priority]["alt"];
-    priorityLevel.title = iconTable[priority]["title"];
+
+    const level = levels[this.priorityLevel];
+    priorityLevel.src = iconTable[level]["src"];
+    priorityLevel.alt = iconTable[level]["alt"];
+    priorityLevel.title = iconTable[level]["title"];
+
     return priorityLevel;
   }
-
 
   #constructDeleteBtn() {
     const deleteBtn = constructElement("button", "todo__delete-btn");
@@ -206,13 +209,12 @@ export default class Todo {
     deleteIcon.src = iconTable["greyTrash"]["src"]
     deleteIcon.alt = iconTable["greyTrash"]["alt"];
     deleteIcon.title = iconTable["greyTrash"]["title"];
+    deleteBtn.appendChild(deleteIcon);
     deleteBtn.addEventListener("mouseout", () => deleteIcon.src = iconTable["greyTrash"]["src"]);
     deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
-    deleteBtn.appendChild(deleteIcon);
 
     return deleteBtn;
   }
-
 
   #constructTodoComponents() {
     const checkboxWrapper = constructElement("div", "todo__checkbox-wrapper");
