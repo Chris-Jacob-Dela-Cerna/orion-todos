@@ -89,11 +89,9 @@ export default {
   greyAdd: {
     src: greyAddIcon,
     alt: "Add",
-    title: "Click to add a todo"
   },
   blueAdd: {
     src: blueAddIcon,
     alt: "Add",
-    title: "Click to add a todo"
   },
 }

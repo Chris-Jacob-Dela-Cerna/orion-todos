@@ -242,7 +242,6 @@ body {
 }
 
 .card__add-todo-btn:hover {
-  background-color: var(--clr-blue-150);
   color: var(--clr-800-blue-850);
 }
 
@@ -268,7 +267,7 @@ body {
 }
 
 .todo__checkbox-wrapper,
-.todo__priority-level-wrapper {
+.todo__actions {
   padding: 0.6rem 0;
 
   display: flex;
@@ -304,9 +303,14 @@ body {
   text-decoration: line-through;
 }
 
-.todo__due-date {
+.todo__due-date,
+.todo__add-due-btn {
   background-color: var(--clr-blue-50);
   border-radius: 6px;
+  cursor: pointer;
+}
+
+.todo__due-date {
   color: var(--clr-450-blue-300);
   font-size: 0.7rem;
   font-weight: bold;
@@ -333,21 +337,13 @@ body {
 }
 
 .todo__add-due-btn {
-  background-color: var(--clr-blue-50);
-  border-radius: 6px;
-  cursor: pointer;
-
   width: fit-content;
   margin-top: 0.4rem;
-  padding: 0.3rem 0.4rem;
+  padding: 0.3rem;
 
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.todo__add-due-btn:hover {
-  background-color: var(--clr-blue-150);
 }
 
 .checked-todo .todo__add-due-btn {

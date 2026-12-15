@@ -1,5 +1,5 @@
 
-export default (tagName, classNames) => {
+function constructElement(tagName, classNames) {
   const tag = document.createElement(tagName);
   if (typeof classNames === "string") {
     tag.classList.add(classNames);
@@ -9,3 +9,11 @@ export default (tagName, classNames) => {
   }
   return tag;
 }
+
+function setAttributes(element, attributes) {
+  for (const [key, value] of Object.entries(attributes)) {
+    element.setAttribute(key, value);
+  }
+}
+
+export { constructElement, setAttributes };

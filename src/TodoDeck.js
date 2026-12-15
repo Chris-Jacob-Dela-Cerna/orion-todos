@@ -1,6 +1,6 @@
 
 import TodoCard from "./TodoCard.js";
-import constructElement from "./construct-element.js";
+import { constructElement } from "./construct-element.js";
 import sortingTable from "./sorting-table.js";
 
 

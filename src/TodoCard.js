@@ -1,6 +1,6 @@
 
 import Todo from "./Todo.js";
-import constructElement from "./construct-element.js";
+import { constructElement } from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import sortingTable from "./sorting-table.js";
 
@@ -140,7 +140,6 @@ export default class TodoCard {
     const addTodoText = constructElement("span", "card__add-todo-text");
     addTodoIcon.src = iconTable["greyAdd"]["src"]
     addTodoIcon.alt = iconTable["greyAdd"]["alt"];
-    addTodoIcon.title = iconTable["greyAdd"]["title"];
     addTodoBtn.addEventListener("mouseout", () => addTodoIcon.src = iconTable["greyAdd"]["src"]);
     addTodoBtn.addEventListener("mouseover", () => addTodoIcon.src = iconTable["blueAdd"]["src"]);
     addTodoText.textContent = "Add todo";
