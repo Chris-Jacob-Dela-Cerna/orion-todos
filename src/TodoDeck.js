@@ -34,11 +34,8 @@ export default class TodoDeck {
 
   constructColumns(columnCount) {
     let columns = Array.from({ length: columnCount }, () => []);
-
     this.cards.forEach(card => columns[this.#getMinColumn(columns)].push(card));
-    columns = columns.map(column => this.#constructColumn(column));
-
-    return columns;
+    return columns.map(column => this.#constructColumn(column));
   }
 
   #constructColumn(column) {

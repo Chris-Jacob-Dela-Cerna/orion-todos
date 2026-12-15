@@ -118,8 +118,29 @@ export default class Todo {
       todo.classList.add("checked-todo");
     else
       todo.classList.remove("checked-todo");
-    const { checkboxWrapper, details, actions } = this.#constructTodoComponents();
-    todo.append(checkboxWrapper, details, actions);
+    todo.append(...this.#constructTodoComponents());
+  }
+
+  #constructTodoComponents() {
+    const checkboxWrapper = constructElement("div", "todo__checkbox-wrapper");
+    const checkbox = this.#constructCheckbox();
+    checkboxWrapper.appendChild(checkbox);
+
+    const details = constructElement("div", "todo__details");
+    const name = this.#constructName();
+    let dueDate;
+    if (this.dueDate !== null)
+      dueDate = this.#constructDueDate();
+    else
+      dueDate = this.#constructAddDueDate();
+    details.append(name, dueDate);
+
+    const actions = constructElement("div", "todo__actions");
+    const priorityLevel = this.#constructPriorityLevel();
+    const deleteBtn = this.#constructDeleteBtn();
+    actions.append(priorityLevel, deleteBtn);
+
+    return [ checkboxWrapper, details, actions ];
   }
 
   #constructCheckbox() {
@@ -142,8 +163,6 @@ export default class Todo {
     }
     return name;
   }
-
-
 
   #constructAddDueDate() {
     const addDueBtn = constructElement("btn", "todo__add-due-btn");
@@ -202,27 +221,4 @@ export default class Todo {
     deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
     return deleteBtn;
   }
-
-  #constructTodoComponents() {
-    const checkboxWrapper = constructElement("div", "todo__checkbox-wrapper");
-    const checkbox = this.#constructCheckbox();
-    checkboxWrapper.appendChild(checkbox);
-
-    const details = constructElement("div", "todo__details");
-    const name = this.#constructName();
-    let dueDate;
-    if (this.dueDate !== null)
-      dueDate = this.#constructDueDate();
-    else
-      dueDate = this.#constructAddDueDate();
-    details.append(name, dueDate);
-
-    const actions = constructElement("div", "todo__actions");
-    const priorityLevel = this.#constructPriorityLevel();
-    const deleteBtn = this.#constructDeleteBtn();
-    actions.append(priorityLevel, deleteBtn);
-
-    return { checkboxWrapper, details, actions };
-  }
-
 }
