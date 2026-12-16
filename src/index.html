@@ -7,7 +7,6 @@
   </head>
 
   <body>
-
     <header class="h-20 p-4">
       <img class="select-none h-100p" src="img/orion-todos-logo.png" alt="Orion Todos Logo">
     </header>
@@ -25,5 +24,14 @@
       </div>
     </main>
 
+
+    <button id="create-card-btn" commandfor="create-card" command="show-modal">
+      <img src="img/add-circle-blue.png" alt="Add">
+    </button>
+
+    <dialog id="create-card">
+      hello
+      <button commandfor="create-card" command="close">Cancel</button>
+    </dialog>
   </body>
 </html>

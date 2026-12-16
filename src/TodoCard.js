@@ -120,9 +120,9 @@ export default class TodoCard {
     ];
     let sortByIdx = sortByModes.indexOf(this.sortBy);
     if (mouseBtn === 0)
-      sortByIdx = sortByIdx < sortByModes.length - 1 ? ++sortByIdx : 0;
+      sortByIdx = sortByIdx < sortByModes.length - 1 ? sortByIdx + 1 : 0;
     if (mouseBtn === 2)
-      sortByIdx = sortByIdx > 0 ? --sortByIdx : sortByModes.length - 1;
+      sortByIdx = sortByIdx > 0 ? sortByIdx - 1 : sortByModes.length - 1;
     this.sortBy = sortByModes[sortByIdx];
   }
 

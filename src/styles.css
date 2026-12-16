@@ -252,7 +252,6 @@ body {
 
 
 
-
 .todo {
   border: 1px solid var(--clr-white);
   border-radius: 0.6rem;
@@ -379,6 +378,25 @@ body {
   display: flex;
 }
 
+
+
+#create-card-btn {
+  background-color: #DBEAFE;
+  border: 1px solid var(--clr-100-white);
+  border-radius: 100%;
+  cursor: pointer;
+
+  height: 3.6rem;
+  width: 3.6rem;
+
+  position: fixed;
+  right: 30px;
+  bottom: 30px;
+}
+
+#create-card {
+  margin: auto;
+}
 
 
 
