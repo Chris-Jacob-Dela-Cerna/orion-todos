@@ -15,7 +15,7 @@ export default class Todo {
   #isEditingName;
 
 
-  constructor({name, dueDate, isChecked, lastModified, priorityLevel}) {
+  constructor({name, dueDate = null, isChecked = false, lastModified, priorityLevel = 1}) {
     this.name = name;
     this.dueDate = dueDate;
     this.isChecked = isChecked;

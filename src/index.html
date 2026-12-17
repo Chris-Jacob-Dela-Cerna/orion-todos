@@ -25,22 +25,60 @@
     </main>
 
 
-    <button id="create-card-btn" commandfor="create-card-modal" command="show-modal" title="Create a new card">
+    <button id="create-card-btn" commandfor="create-todo-modal" command="show-modal" title="Create a new card">
       <img src="img/add-lime.png" alt="Add">
     </button>
+
 
     <dialog class="modal" id="create-card-modal">
       <p class="modal__header">New card...</p>
 
       <form class="form" id="create-card-form" action="#">
         <div class="form__input-container">
-          <label class="form__label" for="card-name">Name</label>
+          <label class="form__input-label" for="card-name">Name</label>
           <input class="form__field" id="card-name" name="name" type="text" placeholder="e.g. Weekend errands" maxlength="60" pattern="^\S(.{0,58}\S)?$" autofocus required>
         </div>
 
         <div class="form__actions">
           <button class="form__cancel-btn" type="button" commandfor="create-card-modal" command="close">Cancel</button>
           <button class="form__create-btn" type="submit">Create card</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="create-todo-modal">
+      <p class="modal__header">New todo...</p>
+
+      <form class="form" id="create-todo-form" action="#">
+        <div class="form__input-container">
+          <label class="form__input-label" for="todo-name">Name</label>
+          <input class="form__field" id="todo-name" name="name" type="text" placeholder="e.g. Walk the dog" maxlength="60" pattern="^\S(.{0,58}\S)?$" autofocus required>
+        </div>
+
+        <div class="form__input-container">
+          <label class="form__input-label" for="todo-due-date">Due Date</label>
+          <input class="form__field" id="todo-due-date" name="dueDate" type="datetime-local">
+        </div>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Priority Level</legend>
+          <label class="form__radio-label">
+            <input class="form__radio" name="priorityLevel" type="radio" value="1" checked>
+            Low
+          </label>
+          <label class="form__radio-label">
+            <input class="form__radio" name="priorityLevel" type="radio" value="2">
+            Medium
+          </label>
+          <label class="form__radio-label">
+            <input class="form__radio" name="priorityLevel" type="radio" value="3">
+            High
+          </label>
+        </fieldset>
+
+        <div class="form__actions">
+          <button class="form__cancel-btn" type="button" commandfor="create-todo-modal" command="close">Cancel</button>
+          <button class="form__create-btn" type="submit">Create todo</button>
         </div>
       </form>
     </dialog>
