@@ -69,7 +69,9 @@ function buildGrid() {
 createCardForm.addEventListener("submit", event => {
   event.preventDefault();
   const formData = new FormData(event.target);
-  const cardData = new TodoCard(Object.fromEntries(formData.entries()))
+  const cardName = formData.get("name");
+  if (cardName.length < 1 || cardName.length > 60) return;
+  const cardData = new TodoCard(cardName);
   deck["cards"].push(cardData);
   loadPageElements();
   event.target.reset();

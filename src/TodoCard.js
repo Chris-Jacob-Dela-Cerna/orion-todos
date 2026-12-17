@@ -76,7 +76,9 @@ export default class TodoCard {
       const todoNameInput = event.target.closest(".todo__name-input");
       if (cardNameInput) {
         if (event.key === "Enter") {
-          this.name = event.target.value;
+          const cardName = event.target.value;
+          if (!(cardName.length < 1 || cardName.length > 60))
+            this.name = cardName;
           this.#isEditingName = false;
           this.#buildCard(card);
         }
@@ -156,7 +158,7 @@ export default class TodoCard {
     let name;
     if (this.#isEditingName) {
       name = constructElement("input", "card__name-input");
-      setAttributes(name, { placeholder: "Enter card name...", value: this.name });
+      setAttributes(name, { placeholder: "Enter card name...", value: this.name, title: "Enter 1-60 characters" });
     }
     else {
       name = constructElement("p", "card__name");

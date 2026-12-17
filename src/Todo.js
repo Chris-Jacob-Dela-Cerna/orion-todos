@@ -80,9 +80,12 @@ export default class Todo {
       const nameInput = event.target.closest(".todo__name-input");
       if (nameInput) {
         if (event.key === "Enter") {
+          const cardName = event.target.value;
+          if (!(cardName.length < 1 || cardName.length > 60)) {
+            this.name = cardName;
+            this.lastModified = format(new Date(), "yyyy-MM-dd HH:mm");
+          }
           this.isEditingName = false;
-          this.name = event.target.value;
-          this.lastModified = format(new Date(), "yyyy-MM-dd HH:mm");
           this.#buildTodo(todo);
         }
         if (event.key === "Escape") {
@@ -154,7 +157,7 @@ export default class Todo {
     let name;
     if (this.isEditingName) {
       name = constructElement("input", "todo__name-input");
-      setAttributes(name, { placeholder: "Enter todo name...", value: this.name })
+      setAttributes(name, { placeholder: "Enter todo name...", value: this.name, title: "Enter 1-60 characters" });
     }
     else {
       name = constructElement("p", "todo__name");
@@ -220,5 +223,9 @@ export default class Todo {
     deleteBtn.addEventListener("mouseout", () => deleteIcon.src = iconTable["greyTrash"]["src"]);
     deleteBtn.addEventListener("mouseover", () => deleteIcon.src = iconTable["redTrash"]["src"]);
     return deleteBtn;
+  }
+
+  #updateLastModified() {
+
   }
 }
