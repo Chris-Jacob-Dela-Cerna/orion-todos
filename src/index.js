@@ -71,7 +71,7 @@ createCardForm.addEventListener("submit", event => {
   const formData = new FormData(event.target);
   const cardName = formData.get("name");
   if (cardName.length < 1 || cardName.length > 60) return;
-  const cardData = new TodoCard(cardName);
+  const cardData = new TodoCard({ name: cardName });
   deck["cards"].push(cardData);
   loadPageElements();
   event.target.reset();
