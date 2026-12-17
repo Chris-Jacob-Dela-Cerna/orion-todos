@@ -129,7 +129,7 @@ export default class TodoCard {
   #constructAddTodoBtn() {
     const addTodoBtn = constructElement("btn", "card__add-todo-btn");
     const addTodoIcon = constructElement("img", "card__add-todo-icon");
-    const addTodoText = constructElement("span", "card__add-todo-text");
+    const addTodoText = constructElement("p", "card__add-todo-text");
     addTodoIcon.src = iconTable["greyAdd"]["src"]
     addTodoIcon.alt = iconTable["greyAdd"]["alt"];
     addTodoBtn.addEventListener("mouseout", () => addTodoIcon.src = iconTable["greyAdd"]["src"]);

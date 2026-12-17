@@ -14,8 +14,8 @@ import mediumPriorityIcon from "./img/priority-bar-medium.png";
 import highPriorityIcon from "./img/priority-bar-high.png";
 import greyTrashIcon from "./img/trash-grey.png";
 import redTrashIcon from "./img/trash-red.png";
-import greyAddIcon from "./img/add-circle-grey.png";
-import blueAddIcon from "./img/add-circle-blue.png";
+import greyAddIcon from "./img/add-grey.png";
+import blueAddIcon from "./img/add-blue.png";
 
 
 export default {

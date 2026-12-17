@@ -82,7 +82,7 @@ body {
 
 .todos-grid {
   margin-top: 2rem;
-  margin-bottom: 6rem;
+  margin-bottom: 7rem;
 
   display: flex;
   gap: 2rem;
@@ -381,17 +381,24 @@ body {
 
 
 #create-card-btn {
-  background-color: #DBEAFE;
-  border: 1px solid var(--clr-100-white);
+  background-color: #263033;
   border-radius: 100%;
   cursor: pointer;
 
   height: 3.6rem;
   width: 3.6rem;
+  padding: 0.7rem;
 
   position: fixed;
-  right: 30px;
-  bottom: 30px;
+  right: 32px;
+  bottom: 32px;
+
+  &:hover { background-color: #36454A; }
+}
+
+#create-card-btn img {
+  height: 100%;
+  width: 100%;
 }
 
 #create-card {
