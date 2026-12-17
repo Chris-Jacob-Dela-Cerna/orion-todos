@@ -77,11 +77,11 @@ export default class TodoCard {
       if (cardNameInput) {
         if (event.key === "Enter") {
           this.name = event.target.value;
-          this.isEditingName = false;
+          this.#isEditingName = false;
           this.#buildCard(card);
         }
         if (event.key === "Escape") {
-          this.isEditingName = false;
+          this.#isEditingName = false;
           this.#buildCard(card);
         }
       }
@@ -144,18 +144,17 @@ export default class TodoCard {
     const name = this.#constructName();
     const sortBy = constructElement("img", "card__sort-by");
     setAttributes(sortBy, iconTable[this.sortBy]);
+    header.append(name, sortBy);
 
-    const todos = constructElement("div", "card__todos");
+    const todos = this.#constructTodos();
     const deleteBtn = this.#constructDeleteBtn();
 
-    header.append(name, sortBy);
-    todos.append(...this.todos.map(todo => todo.constructTodo()));
     return [ header, todos, deleteBtn ];
   }
 
   #constructName() {
     let name;
-    if (this.isEditingName) {
+    if (this.#isEditingName) {
       name = constructElement("input", "card__name-input");
       setAttributes(name, { placeholder: "Enter card name...", value: this.name });
     }
@@ -165,6 +164,19 @@ export default class TodoCard {
       name.textContent = this.name;
     }
     return name;
+  }
+
+  #constructTodos() {
+    const todos = constructElement("div", "card__todos");
+    if (this.todos.length === 0) {
+      const todosEmpty = constructElement("p", "card__empty-todos");
+      todosEmpty.textContent = "No todos yet";
+      todos.appendChild(todosEmpty);
+    }
+    else {
+      todos.append(...this.todos.map(todo => todo.constructTodo()));
+    }
+    return todos;
   }
 
   #constructDeleteBtn() {

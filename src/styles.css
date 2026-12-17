@@ -45,6 +45,8 @@
   --clr-100-white: rgb(145, 145, 145);
 }
 
+::backdrop { background-color: rgb(0, 0, 0, 0.4); }
+
 
 
 /*    ===============================
@@ -183,6 +185,13 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
+}
+
+.card__empty-todos {
+  color: var(--clr-100-white);
+
+  margin: auto;
+  padding: 1.6rem;
 }
 
 .card__delete-btn,
@@ -444,7 +453,9 @@ body {
 }
 
 .form__actions {
+  width: 60%;
   margin-top: 0.8rem;
+  margin-left: auto;
 
   display: flex;
   gap: 0.6rem;

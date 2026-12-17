@@ -35,7 +35,7 @@
       <form class="form" id="create-card-form" action="#">
         <div class="form__input-container">
           <label class="form__label" for="card-name">Name</label>
-          <input class="form__field" id="card-name" name="name" type="text" placeholder="e.g. Weekend errands">
+          <input class="form__field" id="card-name" name="name" type="text" placeholder="e.g. Weekend errands" maxlength="60" pattern="^\S(.{0,58}\S)?$" autofocus required>
         </div>
 
         <div class="form__actions">
