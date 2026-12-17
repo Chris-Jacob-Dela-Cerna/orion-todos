@@ -257,22 +257,7 @@
       "name": "Book Club Selection",
       "lastModified": "2026-12-08 20:00",
       "sortBy": "priorityLevelAscending",
-      "todos": [
-        {
-          "name": "Read the final chapter of the current book",
-          "dueDate": "2026-12-09 17:20",
-          "isChecked": true,
-          "lastModified": "2026-12-08 20:10",
-          "priorityLevel": 2
-        },
-        {
-          "name": "Vote on next month's title",
-          "dueDate": "2026-12-09 20:00",
-          "isChecked": true,
-          "lastModified": "2026-12-08 20:30",
-          "priorityLevel": 3
-        }
-      ]
+      "todos": []
     },
     {
       "name": "Travel Itinerary",

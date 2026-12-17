@@ -10,7 +10,7 @@ export default class TodoDeck {
   #cards;
 
 
-  constructor({sortBy, cards}) {
+  constructor({sortBy = "nameAscending", cards = []}) {
     this.sortBy = sortBy;
     this.cards = this.#parseCards(cards);
   }

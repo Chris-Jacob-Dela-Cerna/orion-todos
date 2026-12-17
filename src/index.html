@@ -25,13 +25,24 @@
     </main>
 
 
-    <button id="create-card-btn" commandfor="create-card" command="show-modal" title="Create a new card">
+    <button id="create-card-btn" commandfor="create-card-modal" command="show-modal" title="Create a new card">
       <img src="img/add-lime.png" alt="Add">
     </button>
 
-    <dialog id="create-card">
-      hello
-      <button commandfor="create-card" command="close">Cancel</button>
+    <dialog class="modal" id="create-card-modal">
+      <p class="modal__header">New card...</p>
+
+      <form class="form" id="create-card-form" action="#">
+        <div class="form__input-container">
+          <label class="form__label" for="card-name">Name</label>
+          <input class="form__field" id="card-name" name="name" type="text" placeholder="e.g. Weekend errands">
+        </div>
+
+        <div class="form__actions">
+          <button class="form__cancel-btn" type="button" commandfor="create-card-modal" command="close">Cancel</button>
+          <button class="form__create-btn" type="submit">Create card</button>
+        </div>
+      </form>
     </dialog>
   </body>
 </html>

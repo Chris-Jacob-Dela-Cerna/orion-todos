@@ -15,7 +15,7 @@ export default class TodoCard {
   #isEditingName = false;
 
 
-  constructor({name, lastModified, sortBy, todos}) {
+  constructor({name, lastModified, sortBy = "nameAscending", todos = []}) {
     this.name = name;
     this.lastModified = lastModified;
     this.sortBy = sortBy;

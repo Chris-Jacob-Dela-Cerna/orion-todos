@@ -3,6 +3,7 @@
 //    ===============================
 
 import { format } from "date-fns";
+import TodoCard from "./TodoCard.js";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
 
@@ -14,8 +15,9 @@ import "./styles.css";
 //             DOM Elements
 //    ===============================
 
-const grid = document.getElementById("todos-grid");
 const dateToday = document.getElementById("date-today");
+const grid = document.getElementById("todos-grid");
+const createCardForm = document.getElementById("create-card-form");
 
 
 
@@ -61,6 +63,18 @@ function buildGrid() {
   const columns = deck.constructColumns(columnCount);
   grid.append(...columns);
 }
+
+
+
+createCardForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  const cardData = new TodoCard(Object.fromEntries(formData.entries()))
+  deck["cards"].push(cardData);
+  loadPageElements();
+  event.target.reset();
+  event.target.closest("#create-card-modal").close();
+});
 
 
 
