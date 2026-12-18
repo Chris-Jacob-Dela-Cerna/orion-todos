@@ -107,15 +107,17 @@ export default class Todo {
     todo.addEventListener("mousedown", event => {
       const checkbox = event.target.closest(".todo__checkbox");
       const dueDate = event.target.closest(".todo__due-date");
+      const addDueDate = event.target.closest(".todo__add-due-btn");
       const priorityLevel = event.target.closest(".todo__priority-level");
       const deleteBtn = event.target.closest(".todo__delete-btn");
       if (checkbox) {
         this.isChecked = !this.isChecked;
         this.buildTodo(todo);
       }
-      if (dueDate) {
+      if (dueDate || addDueDate) {
         setActiveTodo(this);
-        newDueDate.value = format(this.#dueDate, "yyyy-MM-dd'T'HH:mm");
+        if (this.#dueDate !== null)
+          newDueDate.value = format(this.#dueDate, "yyyy-MM-dd'T'HH:mm");
         updateDueModal.showModal();
       }
       if (deleteBtn) setActiveTodo(this);

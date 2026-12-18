@@ -101,6 +101,7 @@ export default class TodoCard {
       const addTodo = event.target.closest(".card__add-todo-btn");
       const checkBox = event.target.closest(".todo__checkbox");
       const dueDate = event.target.closest(".todo__due-date");
+      const addDueDate = event.target.closest(".todo__add-due-btn");
       const todoDeleteBtn = event.target.closest(".todo__delete-btn");
       const priorityLevel = event.target.closest(".todo__priority-level");
       if (sortBy) {
@@ -111,9 +112,8 @@ export default class TodoCard {
         setActiveCard(this);
         createTodoModal.showModal();
       }
-      if (deleteBtn) setActiveCard(this);
+      if (deleteBtn || dueDate || addDueDate) setActiveCard(this);
       if (checkBox || priorityLevel) this.buildCard();
-      if (dueDate) setActiveCard(this);
       if (todoDeleteBtn) {
         const todoIdx = this.todos.indexOf(activeTodo);
         this.todos.splice(todoIdx, 1);

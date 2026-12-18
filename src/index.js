@@ -30,7 +30,7 @@ const updateDueForm = document.getElementById("update-due-form");
 //    ===============================
 
 const date = Date();
-const deck = new TodoDeck(exampleDeck);
+const deck = new TodoDeck({});
 const gridColumnWidth = 24;
 const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
 
