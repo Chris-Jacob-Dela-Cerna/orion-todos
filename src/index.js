@@ -6,7 +6,7 @@ import { format, parse } from "date-fns";
 import TodoCard from "./TodoCard.js";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
-import { activeCard, setActiveCard } from "./untitled.js";
+import { activeCard, activeTodo, setActiveCard } from "./untitled.js";
 
 import "./styles.css";
 import Todo from "./Todo.js";
@@ -21,6 +21,7 @@ const dateToday = document.getElementById("date-today");
 const grid = document.getElementById("todos-grid");
 const createCardForm = document.getElementById("create-card-form");
 const createTodoForm = document.getElementById("create-todo-form");
+const updateDueForm = document.getElementById("update-due-form");
 
 
 
@@ -95,13 +96,21 @@ createTodoForm.addEventListener("submit", event => {
   event.preventDefault();
   const formData = new FormData(event.target);
   const todoData = new Todo(Object.fromEntries(formData));
-
   activeCard["todos"].push(todoData);
-  setActiveCard(null);
 
   loadPageElements();
   event.target.reset();
   event.target.closest("#create-todo-modal").close();
+});
+
+updateDueForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  activeTodo["dueDate"] = formData.get("dueDate");
+  activeCard.buildCard();
+  loadPageElements();
+  event.target.reset();
+  event.target.closest("#update-due-modal").close();
 });
 
 

@@ -4,6 +4,9 @@ import { constructElement, setAttributes } from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import { setActiveTodo } from "./untitled.js";
 
+const updateDueModal = document.getElementById("update-due-modal");
+const newDueDate = document.getElementById("new-due-date");
+
 
 export default class Todo {
 
@@ -72,13 +75,13 @@ export default class Todo {
 
   constructTodo() {
     const todo = constructElement("div", "todo");
-    this.#buildTodo(todo);
+    this.buildTodo(todo);
 
     todo.addEventListener("dblclick", event => {
       const name = event.target.closest(".todo__name");
       if (name) {
         this.isEditingName = true;
-        this.#buildTodo(todo);
+        this.buildTodo(todo);
       }
     });
 
@@ -92,38 +95,44 @@ export default class Todo {
             this.lastModified = format(new Date(), "yyyy-MM-dd HH:mm");
           }
           this.isEditingName = false;
-          this.#buildTodo(todo);
+          this.buildTodo(todo);
         }
         if (event.key === "Escape") {
           this.isEditingName = false;
-          this.#buildTodo(todo);
+          this.buildTodo(todo);
         }
       }
     });
 
     todo.addEventListener("mousedown", event => {
       const checkbox = event.target.closest(".todo__checkbox");
+      const dueDate = event.target.closest(".todo__due-date");
       const priorityLevel = event.target.closest(".todo__priority-level");
       const deleteBtn = event.target.closest(".todo__delete-btn");
       if (checkbox) {
         this.isChecked = !this.isChecked;
-        this.#buildTodo(todo);
+        this.buildTodo(todo);
       }
+      if (dueDate) {
+        setActiveTodo(this);
+        newDueDate.value = format(this.#dueDate, "yyyy-MM-dd'T'HH:mm");
+        updateDueModal.showModal();
+      }
+      if (deleteBtn) setActiveTodo(this);
       if (priorityLevel) {
         if (event.button === 0)
           this.priorityLevel = this.priorityLevel < 3 ? this.priorityLevel + 1 : 1;
         if (event.button === 2)
           this.priorityLevel = this.priorityLevel > 1 ? this.priorityLevel - 1 : 3;
-        this.#buildTodo(todo);
+        this.buildTodo(todo);
       }
-      if (deleteBtn) setActiveTodo(this);
     });
 
     return todo;
   }
 
 
-  #buildTodo(todo) {
+  buildTodo(todo) {
     todo.replaceChildren();
     if (this.isChecked)
       todo.classList.add("checked-todo");

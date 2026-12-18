@@ -3,7 +3,7 @@ import Todo from "./Todo.js";
 import { constructElement, setAttributes } from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import sortingTable from "./sorting-table.js";
-import { activeTodo, setActiveCard, setActiveTodo } from "./untitled.js";
+import { activeTodo, setActiveCard } from "./untitled.js";
 
 const createTodoModal = document.getElementById("create-todo-modal");
 
@@ -16,6 +16,8 @@ export default class TodoCard {
   #todos;
 
   #isEditingName = false;
+
+  #card = constructElement("div", "card");
 
 
   constructor({name, lastModified, sortBy = "nameAscending", todos = []}) {
@@ -58,23 +60,22 @@ export default class TodoCard {
 
   constructCard() {
     const cardWrapper = constructElement("div", "card-wrapper");
-    const card = constructElement("div", "card");
     const addTodoBtn = this.#constructAddTodoBtn();
-    this.#buildCard(card);
+    this.buildCard();
 
-    card.addEventListener("contextmenu", event => event.preventDefault());
+    cardWrapper.addEventListener("contextmenu", event => event.preventDefault());
 
-    card.addEventListener("dblclick", event => {
+    cardWrapper.addEventListener("dblclick", event => {
       const cardName = event.target.closest(".card__name");
       const todoName = event.target.closest(".todo__name");
       if (cardName) {
         this.#isEditingName = true;
-        this.#buildCard(card);
+        this.buildCard();
       }
-      if (todoName) this.#buildCard(card);
+      if (todoName) this.buildCard();
     });
 
-    card.addEventListener("keyup", event => {
+    cardWrapper.addEventListener("keyup", event => {
       const cardNameInput = event.target.closest(".card__name-input");
       const todoNameInput = event.target.closest(".todo__name-input");
       if (cardNameInput) {
@@ -83,52 +84,53 @@ export default class TodoCard {
           if (!(cardName.length < 1 || cardName.length > 60))
             this.name = cardName;
           this.#isEditingName = false;
-          this.#buildCard(card);
+          this.buildCard();
         }
         if (event.key === "Escape") {
           this.#isEditingName = false;
-          this.#buildCard(card);
+          this.buildCard();
         }
       }
       if (todoNameInput && (event.key === "Enter" || event.key === "Escape"))
-        this.#buildCard(card);
+        this.buildCard();
     });
 
-    card.addEventListener("mousedown", event => {
+    cardWrapper.addEventListener("mousedown", event => {
       const sortBy = event.target.closest(".card__sort-by");
       const deleteBtn = event.target.closest(".card__delete-btn");
+      const addTodo = event.target.closest(".card__add-todo-btn");
       const checkBox = event.target.closest(".todo__checkbox");
+      const dueDate = event.target.closest(".todo__due-date");
       const todoDeleteBtn = event.target.closest(".todo__delete-btn");
       const priorityLevel = event.target.closest(".todo__priority-level");
       if (sortBy) {
         this.#cyclePriorityLevel(event.button);
-        this.#buildCard(card);
+        this.buildCard();
+      }
+      if (addTodo) {
+        setActiveCard(this);
+        createTodoModal.showModal();
       }
       if (deleteBtn) setActiveCard(this);
-      if (checkBox || priorityLevel) this.#buildCard(card);
+      if (checkBox || priorityLevel) this.buildCard();
+      if (dueDate) setActiveCard(this);
       if (todoDeleteBtn) {
         const todoIdx = this.todos.indexOf(activeTodo);
         this.todos.splice(todoIdx, 1);
-        setActiveTodo(null);
-        this.#buildCard(card);
+        this.buildCard();
       }
     });
 
-    addTodoBtn.addEventListener("mousedown", () => {
-      setActiveCard(this);
-      createTodoModal.showModal();
-    });
-
-    cardWrapper.append(card, addTodoBtn);
+    cardWrapper.append(this.#card, addTodoBtn);
     return cardWrapper;
   }
 
-
-  #buildCard(card) {
+  buildCard() {
     this.#sort();
-    card.replaceChildren();
-    card.append(...this.#constructCardComponents());
+    this.#card.replaceChildren();
+    this.#card.append(...this.#constructCardComponents());
   }
+
 
   #cyclePriorityLevel(mouseBtn) {
     const sortByModes = [

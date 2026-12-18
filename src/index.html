@@ -17,10 +17,7 @@
           <span class="d-block text-4-3cqw-6 tracking-p32">Today is</span>
           <span class="d-block text-8-6cqw-12 tracking-p32 mt-n1cqw" id="date-today">November &nbsp;28, &nbsp;2026</span>
         </p>
-        <div>
-          <div></div>
-          <div class="todos-grid" id="todos-grid"></div>
-        </div>
+        <div class="todos-grid" id="todos-grid"></div>
       </div>
     </main>
 
@@ -79,6 +76,22 @@
         <div class="form__actions">
           <button class="form__cancel-btn" type="button" commandfor="create-todo-modal" command="close">Cancel</button>
           <button class="form__create-btn" type="submit">Create todo</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal" id="update-due-modal">
+      <p class="modal__header">Due date...</p>
+
+      <form class="form" id="update-due-form" action="#">
+        <div class="form__input-container">
+          <label class="form__input-label" for="new-due-date">Due Date</label>
+          <input class="form__field" id="new-due-date" name="dueDate" type="datetime-local">
+        </div>
+
+        <div class="form__actions">
+          <button class="form__cancel-btn" type="button" commandfor="update-due-modal" command="close">Cancel</button>
+          <button class="form__create-btn" type="submit">Update</button>
         </div>
       </form>
     </dialog>
