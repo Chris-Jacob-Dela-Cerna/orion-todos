@@ -2,7 +2,7 @@
 //               IMPORTS
 //    ===============================
 
-import { format, parse } from "date-fns";
+import { format } from "date-fns";
 import TodoCard from "./TodoCard.js";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
@@ -19,6 +19,7 @@ import Todo from "./Todo.js";
 
 const dateToday = document.getElementById("date-today");
 const grid = document.getElementById("todos-grid");
+const emptyGridWrapper = document.getElementById("empty-grid-wrapper");
 const createCardForm = document.getElementById("create-card-form");
 const createTodoForm = document.getElementById("create-todo-form");
 const updateDueForm = document.getElementById("update-due-form");
@@ -63,9 +64,15 @@ function loadPageElements() {
 
 function buildGrid() {
   grid.replaceChildren();
-  const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
-  const columns = deck.constructColumns(columnCount);
-  grid.append(...columns);
+  if (deck.cards.length === 0) {
+    emptyGridWrapper.style.display = "flex";
+  }
+  else {
+    emptyGridWrapper.style.display = "none";
+    const columnCount = Math.trunc(grid.offsetWidth / (gridColumnWidth * rem)) || 1;
+    const columns = deck.constructColumns(columnCount);
+    grid.append(...columns);
+  }
 }
 
 

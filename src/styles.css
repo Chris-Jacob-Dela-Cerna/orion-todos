@@ -82,6 +82,64 @@ body {
 
 
 
+.empty-grid-wrapper {
+  width: 100%;
+
+  justify-content: center;
+}
+
+.empty-grid {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.empty-grid__splash {
+  height: 7rem;
+  width: 7rem;
+}
+
+.empty-grid__header {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.empty-grid__text {
+  color: var(--clr-100-black);
+  font-size: 0.9rem;
+}
+
+.empty-grid__create-card-btn {
+  background-color: #263033;
+  border-radius: 20px;
+  cursor: pointer;
+
+  margin-top: 1.3rem;
+  padding: 0.6rem 1.2rem 0.6rem 1rem;
+
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.empty-grid__create-card-btn:hover {
+  background-color: #36454A;
+}
+
+.empty-grid__add-icon {
+  height: 1.4rem;
+  width: 1.4rem;
+}
+
+.empty-grid__btn-text {
+  color: #CDDC39;
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+
+
+
 .todos-grid {
   margin-top: 2rem;
   margin-bottom: 7rem;
@@ -394,9 +452,9 @@ body {
   border-radius: 100%;
   cursor: pointer;
 
-  height: 3.6rem;
-  width: 3.6rem;
-  padding: 0.7rem;
+  height: 3.5rem;
+  width: 3.5rem;
+  padding: 0.9rem;
 
   position: fixed;
   right: 32px;
