@@ -3,7 +3,7 @@ import Todo from "./Todo.js";
 import { constructElement, setAttributes } from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import sortingTable from "./sorting-table.js";
-import { setActiveCard } from "./untitled.js";
+import { activeTodo, setActiveCard, setActiveTodo } from "./untitled.js";
 
 const createTodoModal = document.getElementById("create-todo-modal");
 
@@ -96,26 +96,31 @@ export default class TodoCard {
 
     card.addEventListener("mousedown", event => {
       const sortBy = event.target.closest(".card__sort-by");
+      const deleteBtn = event.target.closest(".card__delete-btn");
       const checkBox = event.target.closest(".todo__checkbox");
+      const todoDeleteBtn = event.target.closest(".todo__delete-btn");
       const priorityLevel = event.target.closest(".todo__priority-level");
       if (sortBy) {
         this.#cyclePriorityLevel(event.button);
         this.#buildCard(card);
       }
+      if (deleteBtn) setActiveCard(this);
       if (checkBox || priorityLevel) this.#buildCard(card);
+      if (todoDeleteBtn) {
+        const todoIdx = this.todos.indexOf(activeTodo);
+        this.todos.splice(todoIdx, 1);
+        setActiveTodo(null);
+        this.#buildCard(card);
+      }
     });
 
-    addTodoBtn.addEventListener("mousedown", event => {
+    addTodoBtn.addEventListener("mousedown", () => {
       setActiveCard(this);
       createTodoModal.showModal();
     });
 
     cardWrapper.append(card, addTodoBtn);
     return cardWrapper;
-  }
-
-  addTodo(todo) {
-    this.#todos.push(todo);
   }
 
 

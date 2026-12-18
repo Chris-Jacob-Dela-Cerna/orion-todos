@@ -68,6 +68,14 @@ function buildGrid() {
 }
 
 
+grid.addEventListener("mousedown", event => {
+  const cardDeleteBtn = event.target.closest(".card__delete-btn");
+  if (!cardDeleteBtn) return;
+  const cardIdx = deck.cards.indexOf(activeCard);
+  deck.cards.splice(cardIdx, 1);
+  setActiveCard(null);
+  loadPageElements();
+});
 
 createCardForm.addEventListener("submit", event => {
   event.preventDefault();
@@ -86,8 +94,10 @@ createCardForm.addEventListener("submit", event => {
 createTodoForm.addEventListener("submit", event => {
   event.preventDefault();
   const formData = new FormData(event.target);
-  const todoData = Object.fromEntries(formData);
-  activeCard.addTodo(new Todo(todoData));
+  const todoData = new Todo(Object.fromEntries(formData));
+
+  activeCard["todos"].push(todoData);
+  setActiveCard(null);
 
   loadPageElements();
   event.target.reset();

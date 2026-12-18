@@ -2,6 +2,7 @@
 import { format, parse, isBefore, isToday, isTomorrow, isWithinInterval, addDays, getMinutes } from "date-fns";
 import { constructElement, setAttributes } from "./construct-element.js";
 import iconTable from "./icon-table.js";
+import { setActiveTodo } from "./untitled.js";
 
 
 export default class Todo {
@@ -41,10 +42,7 @@ export default class Todo {
     }
     if (typeof dueDate === "string")
       dueDate = parse(dueDate.replace("T", " "), "yyyy-MM-dd HH:mm", new Date());
-    if (isBefore(dueDate, new Date()))
-      this.#dueDate = null;
-    else
-      this.#dueDate = dueDate;
+    this.#dueDate = dueDate;
   }
 
   get isChecked() {
@@ -106,6 +104,7 @@ export default class Todo {
     todo.addEventListener("mousedown", event => {
       const checkbox = event.target.closest(".todo__checkbox");
       const priorityLevel = event.target.closest(".todo__priority-level");
+      const deleteBtn = event.target.closest(".todo__delete-btn");
       if (checkbox) {
         this.isChecked = !this.isChecked;
         this.#buildTodo(todo);
@@ -117,6 +116,7 @@ export default class Todo {
           this.priorityLevel = this.priorityLevel > 1 ? this.priorityLevel - 1 : 3;
         this.#buildTodo(todo);
       }
+      if (deleteBtn) setActiveTodo(this);
     });
 
     return todo;
