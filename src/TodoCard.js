@@ -3,6 +3,9 @@ import Todo from "./Todo.js";
 import { constructElement, setAttributes } from "./construct-element.js";
 import iconTable from "./icon-table.js";
 import sortingTable from "./sorting-table.js";
+import { setActiveCard } from "./untitled.js";
+
+const createTodoModal = document.getElementById("create-todo-modal");
 
 
 export default class TodoCard {
@@ -102,8 +105,17 @@ export default class TodoCard {
       if (checkBox || priorityLevel) this.#buildCard(card);
     });
 
+    addTodoBtn.addEventListener("mousedown", event => {
+      setActiveCard(this);
+      createTodoModal.showModal();
+    });
+
     cardWrapper.append(card, addTodoBtn);
     return cardWrapper;
+  }
+
+  addTodo(todo) {
+    this.#todos.push(todo);
   }
 
 

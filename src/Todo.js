@@ -15,7 +15,7 @@ export default class Todo {
   #isEditingName;
 
 
-  constructor({name, dueDate = null, isChecked = false, lastModified, priorityLevel = 1}) {
+  constructor({name, dueDate = null, isChecked = false, lastModified = new Date(), priorityLevel = 1}) {
     this.name = name;
     this.dueDate = dueDate;
     this.isChecked = isChecked;
@@ -35,11 +35,16 @@ export default class Todo {
     return this.#dueDate;
   }
   set dueDate(dueDate) {
-    if (dueDate === null) {
-      this.#dueDate = dueDate;
+    if (dueDate === null || dueDate.length === 0) {
+      this.#dueDate = null;
+      return;
     }
+    if (typeof dueDate === "string")
+      dueDate = parse(dueDate.replace("T", " "), "yyyy-MM-dd HH:mm", new Date());
+    if (isBefore(dueDate, new Date()))
+      this.#dueDate = null;
     else
-      this.#dueDate = parse(dueDate, "yyyy-MM-dd HH:mm", new Date());
+      this.#dueDate = dueDate;
   }
 
   get isChecked() {
@@ -53,14 +58,17 @@ export default class Todo {
     return this.#lastModified;
   }
   set lastModified(lastModified) {
-    this.#lastModified = parse(lastModified, "yyyy-MM-dd HH:mm", new Date());
+    if (typeof lastModified === "string")
+      this.#lastModified = parse(lastModified, "yyyy-MM-dd HH:mm", new Date());
+    else
+      this.#lastModified = lastModified;
   }
 
   get priorityLevel() {
     return this.#priorityLevel;
   }
   set priorityLevel(priorityLevel) {
-    this.#priorityLevel = priorityLevel;
+    this.#priorityLevel = Number(priorityLevel);
   }
 
 

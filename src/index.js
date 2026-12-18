@@ -2,12 +2,14 @@
 //               IMPORTS
 //    ===============================
 
-import { format } from "date-fns";
+import { format, parse } from "date-fns";
 import TodoCard from "./TodoCard.js";
 import TodoDeck from "./TodoDeck.js";
 import exampleDeck from "./json-example.json" with { type: ".json" };
+import { activeCard, setActiveCard } from "./untitled.js";
 
 import "./styles.css";
+import Todo from "./Todo.js";
 
 
 
@@ -18,6 +20,7 @@ import "./styles.css";
 const dateToday = document.getElementById("date-today");
 const grid = document.getElementById("todos-grid");
 const createCardForm = document.getElementById("create-card-form");
+const createTodoForm = document.getElementById("create-todo-form");
 
 
 
@@ -71,11 +74,24 @@ createCardForm.addEventListener("submit", event => {
   const formData = new FormData(event.target);
   const cardName = formData.get("name");
   if (cardName.length < 1 || cardName.length > 60) return;
+
   const cardData = new TodoCard({ name: cardName });
   deck["cards"].push(cardData);
+
   loadPageElements();
   event.target.reset();
   event.target.closest("#create-card-modal").close();
+});
+
+createTodoForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const formData = new FormData(event.target);
+  const todoData = Object.fromEntries(formData);
+  activeCard.addTodo(new Todo(todoData));
+
+  loadPageElements();
+  event.target.reset();
+  event.target.closest("#create-todo-modal").close();
 });
 
 
